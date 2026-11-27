@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Nobel · Dos pruebas de diseño</title>
+<style>
+@font-face { font-family: Lato; font-weight: 400; src: url("assets/fuentes/Lato-400.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: Lato; font-weight: 900; src: url("assets/fuentes/Lato-900.woff2") format("woff2"); font-display: swap; }
+* { box-sizing: border-box; }
+body { margin: 0; font: 400 1.0625rem/1.55 Lato, system-ui, sans-serif; color: #1c2544; background: #f3f3f1; }
+main { max-width: 1280px; margin: 0 auto; padding: clamp(32px, 6vw, 88px) clamp(16px, 3vw, 44px); }
+img.logo { height: 64px; width: auto; }
+h1 { font-size: clamp(2.2rem, 5vw, 4.2rem); line-height: 1; letter-spacing: -.03em; margin: 28px 0 14px; font-weight: 900; }
+main > p { font-size: 1.25rem; max-width: 52ch; margin: 0; }
+.dos { display: grid; gap: 20px; margin-top: 48px; }
+@media (min-width: 800px) { .dos { grid-template-columns: 1fr 1fr; } }
+.op { display: grid; grid-template-rows: auto 1fr; text-decoration: none; color: inherit; background: #fff; overflow: hidden; transition: transform .3s cubic-bezier(.2,.7,.2,1); }
+.op:hover { transform: translateY(-6px); }
+.op:focus-visible { outline: 3px solid #273d79; outline-offset: 4px; }
+.op .ft { aspect-ratio: 16 / 10; overflow: hidden; }
+.op img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s cubic-bezier(.2,.7,.2,1); }
+.op:hover img { transform: scale(1.05); }
+.op div.tx { padding: 24px; display: grid; gap: 8px; }
+.op h2 { margin: 0; font-size: clamp(1.6rem, 2.6vw, 2.2rem); line-height: 1.05; font-weight: 900; }
+.op span { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; margin-top: 6px; padding: 0 22px; background: #273d79; color: #fff; font-weight: 900; justify-self: start; }
+.op.b span { background: #ffc24b; color: #000; border-radius: 999px; }
+.pie { margin-top: 48px; font-size: .9375rem; max-width: 70ch; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<main>
+  <img class="logo" src="assets/logo-nobel.webp" alt="Nobel Bazar" width="733" height="493">
+  <h1>Dos pruebas de diseño para elegir</h1>
+  <p>Las dos muestran lo mismo con estilos distintos. Abrí cada una, bajá hasta el final y contanos cuál te gusta más, o qué te gusta de cada una.</p>
+  <div class="dos">
+    <a class="op" href="a-revista.html"><div class="ft"><img src="assets/fotos/pan-pot-kitchen.webp" alt=""></div><div class="tx"><h2>A · Revista</h2><p>Clara y tranquila, con fotos grandes y una fila de rubros que avanza al bajar.</p><span>Ver la prueba A →</span></div></a>
+    <a class="op b" href="b-vidriera.html"><div class="ft"><img src="assets/fotos/dinnerware-setup-unsplash.jpg" alt=""></div><div class="tx"><h2>B · Vidriera</h2><p>Oscura y enérgica, con letras grandes, amarillo y el recorrido de los viajantes.</p><span>Ver la prueba B →</span></div></a>
+  </div>
+  <p class="pie">Los productos son reales; las fotos son de muestra (de uso libre, no son de Nobel) y los nombres de los rubros también. Los precios todavía no se muestran.</p>
+</main>
+</body>
+</html>

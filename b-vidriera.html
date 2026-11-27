@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Prueba B · Nobel, estilo vidriera</title>
+<script>try{document.documentElement.dataset.paleta=localStorage.getItem("nobel-paleta")||"nobel"}catch(e){document.documentElement.dataset.paleta="nobel"}</script>
+<link rel="stylesheet" href="assets/menu.css">
+<style>
+@font-face { font-family: Lato; font-weight: 400; src: url("assets/fuentes/Lato-400.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: Lato; font-weight: 700; src: url("assets/fuentes/Lato-700.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: Lato; font-weight: 900; src: url("assets/fuentes/Lato-900.woff2") format("woff2"); font-display: swap; }
+:root {
+  /* Paleta Nobel aprobada (la de la app): azul Nobel, arena y bruma */
+  --noche: #1d2f5e; --noche-2: #273d79; --noche-3: #16244b; --azul: #273d79; --acento: #f2e8da; --acento-h: #fff7ec; --campo: #dce4f6; --fondo: #f2e8da; --sup: #e8dbc6; --tinta: #2f3138; --pie: #16244b; --blanco: #fff;
+  --c-fondo: var(--fondo); --c-sup: var(--sup); --c-tinta: var(--tinta); --c-marca: var(--noche-2); --c-marca-txt: #fff; --c-radio: 14px;
+  --m: clamp(16px, 3vw, 44px); --ancho: 1440px;
+  --t-display: clamp(2.35rem, 7.6vw, 7.4rem); --t-titulo: clamp(2rem, 4vw, 3.6rem); --t-lead: 1.25rem; --t-texto: 1.0625rem; --t-chico: .875rem;
+  --ease: cubic-bezier(.2, .7, .2, 1);
+}
+/* Paleta propia de la prueba B (vidriera): noche, negro y amarillo */
+html[data-paleta="prueba"] { --noche: #0f1833; --noche-2: #18234a; --noche-3: #0a0f22; --acento: #ffc24b; --acento-h: #ffd47e; --campo: #ffc24b; --fondo: #f1f2f5; --sup: #e3e5ec; --tinta: #11152a; --pie: #000; --c-marca: #0f1833; }
+body, .heroe, .datos, .ruta, .llegados, .prod, .comercio, footer, .tira { transition: background-color .5s, color .5s; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; font: 400 var(--t-texto)/1.55 Lato, system-ui, sans-serif; color: var(--tinta); background: var(--fondo); -webkit-font-smoothing: antialiased; }
+a { color: inherit; text-decoration: none; }
+img { display: block; max-width: 100%; }
+h1, h2, h3 { margin: 0; font-weight: 900; line-height: .95; letter-spacing: -.02em; text-wrap: balance; }
+p { margin: 0; }
+:focus-visible { outline: 3px solid var(--acento); outline-offset: 3px; }
+.env { width: 100%; max-width: var(--ancho); margin-inline: auto; padding-inline: var(--m); }
+.saltar { position: absolute; left: -999px; } .saltar:focus { left: 16px; top: 16px; z-index: 99; background: #fff; padding: 12px; }
+
+/* Botones: píldora amarilla, flecha en círculo que gira, presión que hunde */
+.boton { display: inline-flex; align-items: center; gap: 14px; min-height: 56px; padding: 0 8px 0 28px; border-radius: 999px; background: var(--acento); color: #000; font: 900 1.0625rem/1 Lato, sans-serif; border: 0; cursor: pointer; transition: background .25s, transform .18s var(--ease); touch-action: manipulation; }
+.boton i { width: 42px; height: 42px; border-radius: 50%; background: var(--noche); color: var(--acento); display: grid; place-items: center; transition: transform .35s var(--ease); }
+.boton svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.4; }
+.boton:hover { background: var(--acento-h); } .boton:hover i { transform: rotate(-45deg); }
+.boton:active { transform: scale(.96); }
+.boton--blanco { background: #fff; } .boton--blanco:hover { background: var(--sup); }
+.boton--chico { min-height: 48px; padding: 0 18px; width: 100%; justify-content: center; font-size: 1rem; }
+.boton--chico.ok { background: #8fd19e; }
+
+/* Cabecera */
+.nota { background: var(--sup); font-size: var(--t-chico); text-align: center; padding: 8px var(--m); }
+.tira { background: var(--pie); color: #fff; font-size: .9375rem; text-align: center; padding: 10px var(--m); }
+.tira b { color: var(--acento); }
+header { background: #fff; position: sticky; top: 0; z-index: 20; }
+.cab__menu { display: none; } @media (max-width: 899px) { .cab__menu { display: grid; } .iconos { display: none !important; } nav.rub { display: none; } .logo { padding: 6px 10px; border-radius: 12px; } .logo img { height: 32px; width: 48px; object-fit: contain; } .logo { flex: none; } .cab { gap: 10px; padding-block: 8px; } }
+.cab__menu { width: 48px; height: 48px; border-radius: 50%; background: var(--noche); color: #fff; place-items: center; grid-column: 3; grid-row: 1; }
+.cab__menu svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.2; }
+nav.rub .todos { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px; border: 0; border-radius: 999px; background: var(--noche); color: #fff; font: 700 .9375rem/1 Lato, sans-serif; cursor: pointer; transition: background .2s; }
+nav.rub .todos:hover { background: var(--noche-2); }
+nav.rub .todos svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.2; }
+.cab { display: grid; grid-template-columns: auto 1fr auto; gap: 12px 24px; align-items: center; padding-block: 12px; }
+.logo { background: var(--noche); border-radius: 14px; padding: 8px 14px; display: grid; place-items: center; transition: transform .3s var(--ease); }
+.logo:hover { transform: rotate(-3deg); }
+.logo img { height: 40px; width: auto; filter: brightness(0) invert(1); }
+.busca { grid-column: 2; grid-row: 1; display: flex; align-items: center; height: 52px; background: var(--fondo); border-radius: 999px; padding: 4px 4px 4px 20px; }
+.busca:focus-within { outline: 3px solid var(--noche); outline-offset: 2px; }
+@media (min-width: 900px) { .busca { max-width: 640px; } }
+.busca label { position: absolute; left: -999px; }
+.busca input { flex: 1; min-width: 0; border: 0; background: none; font: inherit; font-size: 1rem; color: var(--tinta); }
+.busca input:focus { outline: none; }
+.busca button { width: 44px; height: 44px; border-radius: 50%; border: 0; background: var(--noche); color: var(--acento); display: grid; place-items: center; cursor: pointer; transition: transform .2s var(--ease); }
+.busca button:hover { transform: scale(1.06); }
+.busca svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.6; }
+.iconos { display: flex; gap: 2px; grid-column: 3; grid-row: 1; justify-self: end; }
+.ico { min-width: 48px; min-height: 48px; display: grid; justify-items: center; align-content: center; gap: 2px; font-size: .875rem; font-weight: 700; border-radius: 12px; padding: 4px 8px; position: relative; transition: background .2s; }
+.ico:hover { background: var(--fondo); }
+.ico svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; }
+.ico span { display: none; } @media (min-width: 700px) { .ico span { display: block; } }
+.ico b { position: absolute; top: 2px; right: 4px; min-width: 20px; height: 20px; border-radius: 10px; background: var(--acento); color: #000; font-size: .75rem; display: grid; place-items: center; padding: 0 5px; }
+.ico b[hidden] { display: none; }
+nav.rub { background: #fff; }
+nav.rub ul { list-style: none; margin: 0; padding-block: 0 10px; display: flex; flex-wrap: wrap; gap: 6px; }
+nav.rub li:nth-child(n+6) { display: none; } @media (min-width: 1000px) { nav.rub li:nth-child(n+6) { display: list-item; } }
+nav.rub a { display: inline-flex; min-height: 44px; align-items: center; padding: 0 16px; font-size: .9375rem; font-weight: 700; border-radius: 999px; background: var(--fondo); transition: background .2s, color .2s; }
+nav.rub a:hover { background: var(--noche); color: #fff; }
+nav.rub a.dest { background: var(--acento); color: #000; }
+
+/* Héroe */
+.heroe { background: var(--noche); color: #fff; padding-block: clamp(40px, 6vw, 88px) clamp(48px, 6vw, 96px); overflow: hidden; }
+.heroe h1 { font-size: var(--t-display); text-transform: uppercase; letter-spacing: -.035em; line-height: .86; }
+.heroe__fila { display: grid; gap: 24px; margin-top: clamp(24px, 3vw, 40px); }
+@media (min-width: 900px) { .heroe__fila { grid-template-columns: 1fr auto; align-items: end; } }
+.heroe__fila p { font-size: var(--t-lead); max-width: 38ch; color: #e6e9f4; }
+.heroe__acc { display: flex; flex-wrap: wrap; gap: 12px; }
+.tiles { display: grid; gap: 14px; margin-top: clamp(32px, 4vw, 56px); }
+@media (min-width: 800px) { .tiles { grid-template-columns: 1.5fr 1fr 1fr; } }
+.tile { position: relative; border-radius: 22px; overflow: hidden; min-height: 360px; display: flex; flex-direction: column; justify-content: flex-end; isolation: isolate; }
+@media (min-width: 800px) { .tile { min-height: 440px; } }
+.tile img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; transition: transform .8s var(--ease); }
+.tile::after { content: ""; position: absolute; inset: 45% 0 0; background: linear-gradient(0deg, rgb(8 12 26 / .85), rgb(8 12 26 / 0)); z-index: -1; } /* taste-skill-ignore: velo neutro sobre foto */
+.tile:hover img { transform: scale(1.05); }
+.tile__pie { padding: 22px; display: flex; justify-content: space-between; align-items: end; gap: 12px; }
+.tile h2 { font-size: clamp(2rem, 3.6vw, 3.2rem); text-transform: uppercase; color: #fff; }
+.tile p { color: #e6e9f4; margin-top: 6px; }
+.tile .redondo { width: 56px; height: 56px; flex: none; border-radius: 50%; background: var(--acento); color: #000; display: grid; place-items: center; transition: transform .35s var(--ease); }
+.tile .redondo svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.4; }
+.tile:hover .redondo { transform: rotate(-45deg) scale(1.08); }
+
+/* Datos */
+.datos { background: var(--campo); color: #000; }
+.datos .env { display: grid; gap: 4px 32px; padding-block: 22px; }
+@media (min-width: 800px) { .datos .env { grid-template-columns: repeat(3, 1fr); } }
+.datos p { font-size: 1.25rem; font-weight: 900; display: flex; gap: 12px; align-items: center; min-height: 44px; }
+.datos svg { width: 28px; height: 28px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; }
+
+/* Secciones */
+.secc { padding-block: clamp(80px, 10vw, 160px); }
+.cabeza { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 16px 32px; margin-bottom: clamp(28px, 4vw, 48px); }
+.cabeza h2 { font-size: var(--t-titulo); text-transform: uppercase; }
+.cabeza p { font-size: var(--t-lead); max-width: 36ch; margin-top: 12px; }
+
+/* Rubros favoritos: mosaico de tamaños distintos */
+.favs { display: grid; gap: 14px; grid-template-columns: repeat(2, 1fr); }
+@media (min-width: 900px) { .favs { grid-template-columns: 1.3fr 1fr 1fr; grid-template-rows: 300px 300px; } .favs a:first-child { grid-row: span 2; } }
+.fav { background: var(--noche); color: #fff; border-radius: 22px; overflow: hidden; display: grid; grid-template-rows: 1fr auto; min-height: 240px; transition: transform .3s var(--ease); }
+.fav:hover { transform: translateY(-4px); }
+.fav__ft { overflow: hidden; position: relative; }
+.fav__ft img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.fav__pie { padding: 16px 18px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.fav h3 { font-size: clamp(1.2rem, 1.8vw, 1.6rem); }
+.fav p { font-size: .9375rem; color: #c9d0e6; margin-top: 4px; }
+.fav .redondo { width: 48px; height: 48px; flex: none; border-radius: 50%; background: var(--acento); color: #000; display: grid; place-items: center; transition: transform .35s var(--ease); }
+.fav .redondo svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.4; }
+.fav:hover .redondo { transform: rotate(-45deg); }
+
+/* Ruta del viajante */
+.ruta { background: var(--noche); color: #fff; }
+.ruta__g { display: grid; gap: 40px; align-items: center; }
+@media (min-width: 900px) { .ruta__g { grid-template-columns: 1fr 1fr; } }
+.ruta h2 { font-size: var(--t-titulo); text-transform: uppercase; }
+.ruta__txt { display: grid; gap: 22px; justify-items: start; }
+.ruta__txt p { font-size: var(--t-lead); max-width: 34ch; color: #e6e9f4; }
+.ruta ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px 24px; font-size: 1.25rem; font-weight: 900; }
+.ruta li { display: flex; gap: 10px; align-items: center; }
+.ruta li::before { content: ""; width: 14px; height: 14px; border-radius: 50%; background: var(--acento); flex: none; }
+.ruta figure svg { width: 100%; height: auto; max-height: 620px; }
+.ruta__linea { fill: none; stroke: var(--acento); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+.ruta__sombra { fill: none; stroke: #2c3a6b; stroke-width: 4; stroke-dasharray: 2 10; stroke-linecap: round; }
+.ruta__punto circle { fill: var(--acento); } .ruta__punto .aro { fill: none; stroke: var(--acento); stroke-width: 2; opacity: .5; }
+.ruta__punto text { fill: #fff; font: 900 20px Lato, sans-serif; }
+.ruta__nota { font-size: .875rem; color: #b9c1da; }
+
+/* Recién llegados */
+.llegados { background: var(--noche-3); color: #fff; }
+.llegados .cabeza p { color: #d4d9ea; }
+.resultado { min-height: 1.5em; font-weight: 700; color: var(--acento); margin-bottom: 16px; }
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+@media (min-width: 800px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 1100px) { .grid { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; } }
+.prod { background: var(--noche-2); border-radius: 18px; overflow: hidden; display: flex; flex-direction: column; transition: transform .3s var(--ease); }
+.prod:hover { transform: translateY(-4px); }
+.prod__ft { aspect-ratio: 1; background: #fff; position: relative; }
+.prod__ft img { position: absolute; inset: 0; margin: auto; width: 50%; height: auto; opacity: .13; filter: grayscale(1); }
+.prod__nuevo { position: absolute; left: 10px; top: 10px; background: var(--acento); color: #000; font-size: .875rem; font-weight: 900; padding: 4px 10px; border-radius: 999px; }
+.prod__cu { padding: 14px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+.prod__cod { color: #b9c1da; font-size: .875rem; }
+.prod__nom { font-size: 1.0625rem; line-height: 1.3; letter-spacing: 0; font-weight: 700; }
+.prod__pie { margin-top: auto; display: grid; gap: 10px; padding-top: 6px; }
+.prod__pr { font-size: 1.0625rem; font-weight: 900; color: var(--acento); }
+
+/* Inspirate */
+.mos { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+@media (min-width: 900px) { .mos { grid-template-columns: 2fr 1fr 1fr; grid-template-rows: 280px 280px; } .mos a:first-child { grid-row: span 2; } }
+.mos a { position: relative; border-radius: 22px; overflow: hidden; min-height: 200px; display: flex; align-items: flex-end; isolation: isolate; }
+.mos a:first-child { grid-column: 1 / -1; min-height: 320px; } @media (min-width: 900px) { .mos a:first-child { grid-column: auto; } }
+.mos img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
+.mos a::after { content: ""; position: absolute; inset: 50% 0 0; background: linear-gradient(0deg, rgb(0 0 0 / .7), rgb(0 0 0 / 0)); z-index: -1; } /* taste-skill-ignore: velo neutro sobre foto */
+.mos span { color: #fff; font-weight: 900; font-size: clamp(1.2rem, 1.8vw, 1.6rem); padding: 18px; display: flex; justify-content: space-between; align-items: center; width: 100%; }
+.mos span i { width: 44px; height: 44px; border-radius: 50%; background: var(--acento); color: #000; display: grid; place-items: center; font-style: normal; transition: transform .35s var(--ease); }
+.mos span svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.4; }
+.mos a:hover span i { transform: rotate(-45deg); }
+
+/* Comercio */
+.comercio { background: var(--campo); border-radius: 28px; padding: clamp(32px, 5vw, 72px); display: grid; gap: 24px; align-items: center; }
+@media (min-width: 900px) { .comercio { grid-template-columns: 1.4fr 1fr; } }
+.comercio h2 { font-size: var(--t-titulo); text-transform: uppercase; }
+.comercio p { font-size: var(--t-lead); margin-top: 14px; max-width: 40ch; }
+.comercio .boton { background: var(--noche); color: #fff; justify-self: start; } .comercio .boton i { background: var(--acento); color: #000; }
+@media (min-width: 900px) { .comercio .boton { justify-self: end; } }
+.comercio .boton:hover { background: var(--noche); }
+
+/* Pie */
+footer { background: var(--pie); color: #dfe3ee; padding-top: clamp(64px, 8vw, 120px); font-size: .9375rem; }
+.pie__cols { display: grid; gap: 28px; grid-template-columns: 1fr 1fr; }
+@media (min-width: 900px) { .pie__cols { grid-template-columns: repeat(4, 1fr); } }
+footer h2 { font-size: 1.0625rem; letter-spacing: 0; color: var(--acento); margin-bottom: 10px; }
+footer ul { list-style: none; margin: 0; padding: 0; }
+footer li a { display: inline-flex; min-height: 44px; align-items: center; }
+footer li a:hover { color: var(--acento); }
+.pie__nombre { font-size: min(28vw, 27.5rem); font-weight: 900; letter-spacing: -.06em; line-height: .78; color: var(--acento); margin-top: 56px; overflow: hidden; }
+.pie__cred { padding-block: 24px; font-size: .875rem; color: #a9b0c4; max-width: 75ch; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } html { scroll-behavior: auto; } }
+</style>
+</head>
+<body data-rubros="#favoritos" data-lista="#grid" data-pedir="#ruta" data-zonas="#ruta" data-paleta-nombre="vidriera">
+<a class="saltar" href="#principal">Saltar al contenido</a>
+<div class="nota">Prueba de diseño B · productos reales; fotos y rubros de muestra</div>
+<div class="tira">Pedí por WhatsApp · <b>Nobel confirma tu solicitud</b> · No se cobra online</div>
+<header class="cabecera">
+  <div class="env cab">
+    <a class="logo" href="#" aria-label="Nobel Bazar, inicio"><img src="assets/logo-nobel.webp" alt="Nobel Bazar" width="733" height="493"></a>
+    <form class="busca" role="search" data-busca="#grid" data-salida="#resultado" data-ir="#llegados">
+      <label for="q">Buscar por nombre, rubro o código</label>
+      <input id="q" type="search" placeholder="Nombre o código">
+      <button type="submit" aria-label="Buscar"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button>
+    </form>
+    <div class="iconos">
+      <a class="ico" href="#ruta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="18" r="1.6"/><circle cx="17" cy="18" r="1.6"/></svg><span>Zonas</span></a>
+      <a class="ico" href="#comercio" aria-label="Ingresar"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span>Ingresar</span></a>
+      <a class="ico" href="#llegados" aria-label="Mi solicitud"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6h15l-1.5 9h-12z"/><path d="M6 6 5 3H2"/><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/></svg><span>Solicitud</span><b data-cuenta hidden>0</b></a>
+    </div>
+    <a class="cab__menu" href="#favoritos" data-menu aria-label="Abrir el menú"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></a>
+  </div>
+  <nav class="rub env" aria-label="Rubros"><ul>
+    <li><a href="#llegados" class="dest">Novedades</a></li><li><a href="#favoritos">Cocina</a></li><li><a href="#favoritos">Ollas y sartenes</a></li><li><a href="#favoritos">Vajilla</a></li><li><a href="#favoritos">Mate</a></li><li><a href="#favoritos">Organización</a></li><li><a href="#favoritos">Baño</a></li><li><a href="#favoritos">Bebés</a></li><li><a href="#favoritos">Plástico</a></li><li><button class="todos" type="button" data-menu aria-haspopup="dialog">Todos los rubros <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button></li>
+  </ul></nav>
+</header>
+
+<main id="principal">
+<section class="heroe"><div class="env">
+  <h1 data-titulo>Todo el bazar para tu negocio</h1>
+  <div class="heroe__fila">
+    <p data-sube>Ollas, vajilla, mate y todo lo del mostrador, con precios por lista para comercios de San Rafael, Neuquén, San Luis y Zapala.</p>
+    <div class="heroe__acc" data-sube>
+      <a class="boton" href="#favoritos">Ver productos <i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a>
+      <a class="boton boton--blanco" href="#comercio">Ingresar <i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a>
+    </div>
+  </div>
+  <div class="tiles" data-entra>
+    <a class="tile" href="#" data-e><img data-parallax="6" src="assets/fotos/pan-pot-kitchen.webp" alt="Ollas de hierro esmaltado rojas y negras"><div class="tile__pie"><div><h2>Cocción</h2><p>Ollas, sartenes y asaderas</p></div><span class="redondo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></a>
+    <a class="tile" href="#" data-e><img data-parallax="6" src="assets/fotos/dinnerware-setup-unsplash.jpg" alt="Platos grises apilados con cubiertos"><div class="tile__pie"><div><h2>Mesa</h2><p>Platos, bowls y tazas</p></div><span class="redondo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></a>
+    <a class="tile" href="#" data-e><img data-parallax="6" src="assets/fotos/ingredients-in-a-vintage-kitchen.webp" alt="Frascos herméticos con harina y legumbres"><div class="tile__pie"><div><h2>Orden</h2><p>Frascos y contenedores</p></div><span class="redondo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></a>
+  </div>
+</div></section>
+
+<section class="datos" aria-label="Nobel en números"><div class="env">
+  <p><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18v13H3zM3 7l3-4h12l3 4"/></svg>Más de 7.400 artículos</p>
+  <p><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="10" r="3"/><path d="M12 21s-7-6.5-7-11a7 7 0 0 1 14 0c0 4.5-7 11-7 11z"/></svg>Viajantes en 4 zonas</p>
+  <p><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 1 3 6.2L4 20l1-3.5A8 8 0 0 1 4 12z"/></svg>Pedidos por WhatsApp</p>
+</div></section>
+
+<section class="secc env" id="favoritos" data-entra>
+  <div class="cabeza"><div><h2 data-e>Rubros favoritos</h2><p data-e>Lo más pedido por los comercios.</p></div><a class="boton boton--blanco" href="#" data-e>Ver todos los rubros <i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a></div>
+  <div class="favs">
+    <a class="fav" href="#" data-e><div class="fav__ft"><img data-parallax="5" src="assets/fotos/mate-tea-gourd.jpg" alt="Mate tallado con bombilla de metal"></div><div class="fav__pie"><div><h3>Mate</h3><p>Mates, bombillas y yerberas</p></div><span class="redondo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></a>
+    <a class="fav" href="#" data-e><div class="fav__ft"><img src="assets/fotos/free-empty-pan-photo.webp" alt="Sartén antiadherente"></div><div class="fav__pie"><div><h3>Sartenes</h3><p>Teflón, hierro y acero</p></div><span class="redondo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></a>
+    <a class="fav" href="#" data-e><div class="fav__ft"><img src="assets/fotos/thermoskan-van-het-merk-thermos.jpg" alt="Jarra térmica bordó"></div><div class="fav__pie"><div><h3>Termos y jarras</h3><p>Para el mate y el café</p></div><span class="redondo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></a>
+    <a class="fav" href="#" data-e><div class="fav__ft"><img src="assets/fotos/elegant-handcrafted-ceramic-bowl-design.webp" alt="Bowl de cerámica oscura"></div><div class="fav__pie"><div><h3>Cerámica</h3><p>Bowls y fuentes</p></div><span class="redondo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></a>
+    <a class="fav" href="#" data-e><div class="fav__ft"><img src="assets/fotos/kitchen-utensils-wooden-handled-forks-and-spatulas.jpg" alt="Utensilios en un escurridor"></div><div class="fav__pie"><div><h3>Utensilios</h3><p>Espátulas, pinzas y escurridores</p></div><span class="redondo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></a>
+  </div>
+</section>
+
+<section class="secc ruta" id="ruta" data-ruta><div class="env ruta__g">
+  <div class="ruta__txt">
+    <h2>Llegamos a tu zona</h2>
+    <p>Desde el local de San Rafael, los viajantes de Nobel recorren cuatro zonas y toman el pedido en tu comercio, aunque no haya señal.</p>
+    <ul><li>San Rafael</li><li>San Luis</li><li>Neuquén</li><li>Zapala</li></ul>
+    <a class="boton" href="#">Quiero que me visiten <i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a>
+  </div>
+  <figure style="margin:0">
+    <svg viewBox="0 0 460 420" role="img" aria-label="Recorrido de los viajantes: San Luis, San Rafael, Neuquén y Zapala">
+      <path class="ruta__sombra" d="M379 66 L222 140 L242 372 L86 366"/>
+      <path class="ruta__linea" d="M379 66 C330 70 260 110 222 140 C200 220 250 300 242 372 C190 392 130 380 86 366"/>
+      <g class="ruta__punto"><circle class="aro" cx="379" cy="66" r="16"/><circle cx="379" cy="66" r="8"/><text x="356" y="38">San Luis</text></g>
+      <g class="ruta__punto"><circle class="aro" cx="222" cy="140" r="22"/><circle cx="222" cy="140" r="11"/><text x="248" y="146">San Rafael · local</text></g>
+      <g class="ruta__punto"><circle class="aro" cx="242" cy="372" r="16"/><circle cx="242" cy="372" r="8"/><text x="266" y="378">Neuquén</text></g>
+      <g class="ruta__punto"><circle class="aro" cx="86" cy="366" r="16"/><circle cx="86" cy="366" r="8"/><text x="40" y="408">Zapala</text></g>
+    </svg>
+    <figcaption class="ruta__nota">Esquema de las zonas, no a escala.</figcaption>
+  </figure>
+</div></section>
+
+<section class="secc llegados" id="llegados"><div class="env" data-entra>
+  <div class="cabeza"><div><h2 data-e>Recién llegados</h2><p data-e>Lo último que cargó Nobel. Usá el buscador de arriba: filtra esta lista en el momento.</p></div><a class="boton" href="#" data-e>Ver más <i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a></div>
+  <p class="resultado" id="resultado" role="status" aria-live="polite"></p>
+  <div class="grid" id="grid" data-productos="10" data-plantilla="b"></div>
+</div></section>
+
+<section class="secc env" data-entra>
+  <div class="cabeza"><div><h2 data-e>Inspirate</h2><p data-e>Ideas para armar tu vidriera.</p></div></div>
+  <div class="mos">
+    <a href="#" data-e><img data-parallax="6" src="assets/fotos/free-white-kitchen-interior-design.webp" alt="Cocina blanca equipada"><span>Equipá la cocina <i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></span></a>
+    <a href="#" data-e><img src="assets/fotos/modern-pantry-utensil-kitchen.webp" alt="Utensilios de madera"><span>Madera <i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></span></a>
+    <a href="#" data-e><img src="assets/fotos/free-milk-pouring-coffee-mug.webp" alt="Taza de café con leche"><span>Desayuno <i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></span></a>
+    <a href="#" data-e><img src="assets/fotos/free-kitchen-bread-pots-pan.webp" alt="Estante con ollas y termos"><span>Despensa <i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></span></a>
+    <a href="#" data-e><img src="assets/fotos/minimalist-white-ceramic-bowl.webp" alt="Bowl blanco de cerámica"><span>Cerámica blanca <i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></span></a>
+  </div>
+</section>
+
+<section class="env" id="comercio" style="padding-bottom: clamp(80px, 10vw, 160px)" data-entra>
+  <div class="comercio">
+    <div><h2 data-e>Tenés comercio?</h2><p data-e>Ingresá con tu usuario y mirá los precios de tu lista en cada artículo.</p></div>
+    <a class="boton" href="#" data-e>Ingresar <i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a>
+  </div>
+</section>
+</main>
+
+<footer><div class="env">
+  <div class="pie__cols">
+    <div><h2>Nobel Bazar</h2><p>Distribuidora de bazar.<br>Ortiz de Rosas 62, San Rafael.</p></div>
+    <div><h2>Catálogo</h2><ul><li><a href="#llegados">Novedades</a></li><li><a href="#favoritos">Rubros</a></li></ul></div>
+    <div><h2>Comercios</h2><ul><li><a href="#comercio">Ingresar</a></li><li><a href="#">Quiero ser cliente</a></li><li><a href="#ruta">Zonas y viajantes</a></li></ul></div>
+    <div><h2>Contacto</h2><ul><li><a href="#">Escribinos por WhatsApp</a></li><li><a href="#">Cómo llegar al local</a></li></ul></div>
+  </div>
+  <div class="pie__nombre" aria-hidden="true">NOBEL</div>
+  <p class="pie__cred">Solicitudes sujetas a confirmación de Nobel; no se cobra online. Fotos de muestra de dominio público (CC0): rawpixel, WordPress Photo Directory y Wikimedia Commons (State Government Photographer; pepe nero).</p>
+</div></footer>
+
+<script src="assets/vendor/gsap.min.js"></script>
+<script src="assets/vendor/ScrollTrigger.min.js"></script>
+<script src="assets/vendor/SplitText.min.js"></script>
+<script src="assets/vendor/lenis.min.js"></script>
+<script src="assets/comun.js"></script>
+</body>
+</html>
