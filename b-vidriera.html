@@ -7,6 +7,7 @@
 <title>Prueba B · Nobel, estilo vidriera</title>
 <script>try{document.documentElement.dataset.paleta=localStorage.getItem("nobel-paleta")||"nobel"}catch(e){document.documentElement.dataset.paleta="nobel"}</script>
 <link rel="stylesheet" href="assets/menu.css">
+<link rel="stylesheet" href="assets/venta.css">
 <style>
 @font-face { font-family: Lato; font-weight: 400; src: url("assets/fuentes/Lato-400.woff2") format("woff2"); font-display: swap; }
 @font-face { font-family: Lato; font-weight: 700; src: url("assets/fuentes/Lato-700.woff2") format("woff2"); font-display: swap; }
@@ -48,16 +49,16 @@ p { margin: 0; }
 .tira { background: var(--pie); color: #fff; font-size: .9375rem; text-align: center; padding: 10px var(--m); }
 .tira b { color: var(--acento); }
 header { background: #fff; position: sticky; top: 0; z-index: 20; }
-.cab__menu { display: none; } @media (max-width: 899px) { .cab__menu { display: grid; } .iconos { display: none !important; } nav.rub { display: none; } .logo { padding: 6px 10px; border-radius: 12px; } .logo img { height: 32px; width: 48px; object-fit: contain; } .logo { flex: none; } .cab { gap: 10px; padding-block: 8px; } }
+.cab__menu { display: none; } @media (max-width: 899px) { .cab__menu { display: grid; } .iconos { display: none !important; } nav.rub { display: none; } .logo { padding: 6px 10px; border-radius: 12px; } .logo img { height: 32px; width: 48px; object-fit: contain; } .cab { gap: 10px; padding-block: 8px; } }
 .cab__menu { width: 48px; height: 48px; border-radius: 50%; background: var(--noche); color: #fff; place-items: center; grid-column: 3; grid-row: 1; }
 .cab__menu svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.2; }
 nav.rub .todos { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px; border: 0; border-radius: 999px; background: var(--noche); color: #fff; font: 700 .9375rem/1 Lato, sans-serif; cursor: pointer; transition: background .2s; }
 nav.rub .todos:hover { background: var(--noche-2); }
 nav.rub .todos svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.2; }
-.cab { display: grid; grid-template-columns: auto 1fr auto; gap: 12px 24px; align-items: center; padding-block: 12px; }
+.cab { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 12px 24px; align-items: center; padding-block: 12px; }
 .logo { background: var(--noche); border-radius: 14px; padding: 8px 14px; display: grid; place-items: center; transition: transform .3s var(--ease); }
 .logo:hover { transform: rotate(-3deg); }
-.logo img { height: 40px; width: auto; filter: brightness(0) invert(1); }
+.logo img { height: 40px; width: auto; max-width: none; filter: brightness(0) invert(1); }
 .busca { grid-column: 2; grid-row: 1; display: flex; align-items: center; height: 52px; background: var(--fondo); border-radius: 999px; padding: 4px 4px 4px 20px; }
 .busca:focus-within { outline: 3px solid var(--noche); outline-offset: 2px; }
 @media (min-width: 900px) { .busca { max-width: 640px; } }
@@ -104,7 +105,7 @@ nav.rub a.dest { background: var(--acento); color: #000; }
 
 /* Datos */
 .datos { background: var(--campo); color: #000; }
-.datos .env { display: grid; gap: 4px 32px; padding-block: 22px; }
+.datos .env { display: block; }
 @media (min-width: 800px) { .datos .env { grid-template-columns: repeat(3, 1fr); } }
 .datos p { font-size: 1.25rem; font-weight: 900; display: flex; gap: 12px; align-items: center; min-height: 44px; }
 .datos svg { width: 28px; height: 28px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; }
@@ -195,13 +196,36 @@ footer li a { display: inline-flex; min-height: 44px; align-items: center; }
 footer li a:hover { color: var(--acento); }
 .pie__nombre { font-size: min(28vw, 27.5rem); font-weight: 900; letter-spacing: -.06em; line-height: .78; color: var(--acento); margin-top: 56px; overflow: hidden; }
 .pie__cred { padding-block: 24px; font-size: .875rem; color: #a9b0c4; max-width: 75ch; }
+/* Black Friday: negro, reloj enorme, ofertas en fila */
+.cinta-b { background: var(--campo); color: #000; }
+.bf { background: #05070f; color: #fff; }
+.bf__cab { display: grid; gap: 28px; align-items: end; margin-bottom: clamp(32px, 4vw, 56px); }
+@media (min-width: 1000px) { .bf__cab { grid-template-columns: 1fr auto; } }
+.bf h2 { font-size: clamp(2.6rem, 7vw, 6.4rem); text-transform: uppercase; letter-spacing: -.035em; line-height: .86; color: #fff; }
+.bf h2 span { color: var(--acento); }
+.bf__cab p { font-size: var(--t-lead); margin-top: 16px; max-width: 40ch; color: #e6e9f4; }
+.bf .regresiva div { background: var(--acento); color: #000; min-width: 84px; }
+.bf .regresiva b { font-size: clamp(2.6rem, 5.4vw, 4.4rem); }
+.ejemplo { display: inline-block; font-size: .875rem; font-weight: 700; padding: 6px 12px; border-radius: 999px; background: #1c2240; color: #fff; margin-bottom: 18px; }
+.bf__ofertas { display: grid; gap: 14px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (min-width: 800px) { .bf__ofertas { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 1200px) { .bf__ofertas { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+.bf .brillo { background: var(--acento); color: #000; }
+.bf__pie { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 14px 24px; align-items: center; font-size: 1.125rem; }
+.bf__pie > span { display: block; }
+.bf__pie b { color: var(--acento); font-size: 1.3rem; letter-spacing: .04em; }
+/* Números grandes sobre el campo de color */
+.datos .cifra { display: block; min-height: 0; }
+.datos .cifra b { color: #000; }
+.datos .cifra span { color: #000; }
+.datos h2 { font-size: var(--t-titulo); text-transform: uppercase; color: #000; margin-bottom: 28px; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } html { scroll-behavior: auto; } }
 </style>
 </head>
-<body data-rubros="#favoritos" data-lista="#grid" data-pedir="#ruta" data-zonas="#ruta" data-paleta-nombre="vidriera">
+<body data-rubros="#favoritos" data-lista="#grid" data-pedir="#ruta" data-zonas="#ruta" data-paleta-nombre="vidriera" data-otra="a-revista.html" data-otra-nombre="Ver la prueba A · Revista">
 <a class="saltar" href="#principal">Saltar al contenido</a>
 <div class="nota">Prueba de diseño B · productos reales; fotos y rubros de muestra</div>
-<div class="tira">Pedí por WhatsApp · <b>Nobel confirma tu solicitud</b> · No se cobra online</div>
+<div class="tira"><b>Black Friday mayorista</b> (ejemplo) · 15% en seleccionados · <a href="#ofertas" style="text-decoration:underline;text-underline-offset:3px">Ver ofertas</a></div>
 <header class="cabecera">
   <div class="env cab">
     <a class="logo" href="#" aria-label="Nobel Bazar, inicio"><img src="assets/logo-nobel.webp" alt="Nobel Bazar" width="733" height="493"></a>
@@ -213,7 +237,7 @@ footer li a:hover { color: var(--acento); }
     <div class="iconos">
       <a class="ico" href="#ruta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="18" r="1.6"/><circle cx="17" cy="18" r="1.6"/></svg><span>Zonas</span></a>
       <a class="ico" href="#comercio" aria-label="Ingresar"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span>Ingresar</span></a>
-      <a class="ico" href="#llegados" aria-label="Mi solicitud"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6h15l-1.5 9h-12z"/><path d="M6 6 5 3H2"/><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/></svg><span>Solicitud</span><b data-cuenta hidden>0</b></a>
+      <a class="ico" href="#llegados" data-carrito aria-label="Mi solicitud"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6h15l-1.5 9h-12z"/><path d="M6 6 5 3H2"/><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/></svg><span>Solicitud</span><b data-cuenta hidden>0</b></a>
     </div>
     <a class="cab__menu" href="#favoritos" data-menu aria-label="Abrir el menú"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></a>
   </div>
@@ -239,10 +263,30 @@ footer li a:hover { color: var(--acento); }
   </div>
 </div></section>
 
-<section class="datos" aria-label="Nobel en números"><div class="env">
-  <p><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18v13H3zM3 7l3-4h12l3 4"/></svg>Más de 7.400 artículos</p>
-  <p><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="10" r="3"/><path d="M12 21s-7-6.5-7-11a7 7 0 0 1 14 0c0 4.5-7 11-7 11z"/></svg>Viajantes en 4 zonas</p>
-  <p><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 1 3 6.2L4 20l1-3.5A8 8 0 0 1 4 12z"/></svg>Pedidos por WhatsApp</p>
+<div class="cinta-mov cinta-b" role="region" aria-label="Novedades de la semana">
+  <div class="cinta-mov__pista"><span>Black Friday mayorista</span><span>15% en artículos seleccionados</span><span>10% más con el código NOBEL10</span><span>Hasta el lunes 30 a las 23:59</span><span>Retiro en San Rafael o con tu viajante</span></div>
+  <button class="cinta-mov__pausa" type="button" aria-pressed="false" aria-label="Pausar la cinta"><svg viewBox="0 0 24 24" aria-hidden="true" width="16" height="16" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg></button>
+</div>
+
+<section class="secc bf" id="ofertas"><div class="env" data-entra>
+  <span class="ejemplo" data-e>Oferta de ejemplo: las reales las define Nobel</span>
+  <div class="bf__cab">
+    <div><h2 data-e>Black <span>Friday</span> mayorista</h2><p data-e>15% en artículos seleccionados con precio de lista al día. Termina el lunes 30 a las 23:59.</p></div>
+    <div data-e><div class="regresiva" data-regresiva role="timer" aria-label="Tiempo que falta para que termine la oferta de ejemplo">
+        <div><b data-u="d">3</b><span>días</span></div><div><b data-u="h">00</b><span>horas</span></div><div><b data-u="m">00</b><span>min</span></div><div><b data-u="s">00</b><span>seg</span></div>
+      </div></div>
+  </div>
+  <div class="bf__ofertas" data-ofertas="6"></div>
+  <p class="bf__pie" data-e><span>Código <b>NOBEL10</b>: 10% más en tu solicitud.</span> <button class="brillo" type="button" data-carrito>Ver mi solicitud <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></p>
+</div></section>
+
+<section class="secc datos" aria-labelledby="t-numeros"><div class="env" data-entra>
+  <h2 id="t-numeros" data-e>Nobel en números</h2>
+  <div class="cifras">
+    <p class="cifra" data-e><b data-contar="7410">7.410</b><span>artículos en el catálogo</span></p>
+    <p class="cifra" data-e><b data-contar="4">4</b><span>zonas con viajante</span></p>
+    <p class="cifra" data-e><b data-contar="1">1</b><span>pedido por WhatsApp y listo</span></p>
+  </div>
 </div></section>
 
 <section class="secc env" id="favoritos" data-entra>
@@ -299,6 +343,14 @@ footer li a:hover { color: var(--acento); }
     <a class="boton" href="#" data-e>Ingresar <i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a>
   </div>
 </section>
+<section class="env otra-prueba" data-entra>
+  <div class="otra-prueba__txt">
+  <h2 data-e>¿Y la otra opción?</h2>
+  <p data-e>La prueba A vende distinto: tranquila y editorial, con fotos grandes, pensada para que el comercio recorra el catálogo con calma.</p>
+  <div class="acc" data-e><a class="boton" href="a-revista.html">Ver la prueba A <i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a><a class="boton boton--blanco" href="index.html">Volver a la portada <i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a></div>
+  </div>
+  <a class="otra-prueba__ft" href="a-revista.html" aria-label="Abrir la otra prueba" data-e><img src="assets/fotos/pan-pot-kitchen.webp" alt="" loading="lazy"></a>
+</section>
 </main>
 
 <footer><div class="env">
@@ -316,6 +368,7 @@ footer li a:hover { color: var(--acento); }
 <script src="assets/vendor/ScrollTrigger.min.js"></script>
 <script src="assets/vendor/SplitText.min.js"></script>
 <script src="assets/vendor/lenis.min.js"></script>
+<script src="assets/venta.js"></script>
 <script src="assets/comun.js"></script>
 </body>
 </html>

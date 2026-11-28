@@ -7,6 +7,7 @@
 <title>Prueba A · Nobel, estilo revista</title>
 <script>try{document.documentElement.dataset.paleta=localStorage.getItem("nobel-paleta")||"nobel"}catch(e){document.documentElement.dataset.paleta="nobel"}</script>
 <link rel="stylesheet" href="assets/menu.css">
+<link rel="stylesheet" href="assets/venta.css">
 <style>
 @font-face { font-family: Lato; font-weight: 400; src: url("assets/fuentes/Lato-400.woff2") format("woff2"); font-display: swap; }
 @font-face { font-family: Lato; font-weight: 700; src: url("assets/fuentes/Lato-700.woff2") format("woff2"); font-display: swap; }
@@ -172,7 +173,7 @@ html:not([data-paleta="prueba"]) .trip { padding-inline: var(--m); gap: 16px; } 
 
 /* Banda comercio: campo de color con el mate */
 .banda { background: var(--salvia); color: #fff; display: grid; }
-@media (min-width: 900px) { .banda { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 700px) { .banda { grid-template-columns: 1fr 1fr; } }
 .banda__txt { padding: clamp(56px, 8vw, 120px) var(--m); display: grid; gap: 24px; align-content: center; justify-items: start; }
 @media (min-width: 900px) { .banda__txt { padding-left: max(var(--m), calc((100vw - var(--ancho)) / 2 + var(--m))); } }
 .banda h2 { font-size: var(--t-titulo); }
@@ -208,14 +209,32 @@ footer li a:hover { text-decoration: underline; text-underline-offset: 4px; }
 .pie__nombre { font-size: min(28vw, 27.5rem); font-weight: 900; letter-spacing: -.06em; line-height: .78; color: #fff; margin-top: 64px; overflow: hidden; }
 .pie__cred { padding-block: 24px; font-size: .875rem; color: #c3c9da; max-width: 75ch; }
 
+/* Black Friday: editorial, columna con el reloj y tres ofertas */
+.cinta-a { background: var(--azul); color: #fff; }
+.bf { display: grid; gap: 40px; }
+@media (min-width: 1000px) { .bf { grid-template-columns: 1fr 1.9fr; align-items: start; } .bf__lado { position: sticky; top: 140px; } }
+.bf__lado { display: grid; gap: 20px; justify-items: start; }
+.bf__lado h2 { font-size: var(--t-titulo); }
+.bf__lado p { font-size: var(--t-lead); }
+.bf .regresiva div { background: var(--azul); color: #fff; }
+.bf__cod { background: var(--salvia-cl); border-radius: var(--radio); padding: 14px 18px; font-size: 1.0625rem; }
+.bf__cod b { font-size: 1.25rem; letter-spacing: .04em; }
+.ejemplo { display: inline-block; font-size: .875rem; font-weight: 700; padding: 6px 12px; border-radius: 999px; background: var(--sup); }
+.bf__ofertas { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); }
+/* Números */
+.numeros { background: var(--salvia-cl); }
+.numeros h2 { font-size: var(--t-titulo); margin-bottom: clamp(32px, 4vw, 56px); }
+.numeros .cifra b { color: var(--azul); }
+/* La otra prueba */
+.otra { background: var(--sup); }
 /* Movimiento: estado inicial solo si GSAP corre; sin él, todo visible */
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } html { scroll-behavior: auto; } }
 </style>
 </head>
-<body data-rubros="#rubros" data-lista="#prods" data-pedir="#maneras" data-zonas="#maneras" data-paleta-nombre="revista">
+<body data-rubros="#rubros" data-lista="#prods" data-pedir="#maneras" data-zonas="#maneras" data-paleta-nombre="revista" data-otra="b-vidriera.html" data-otra-nombre="Ver la prueba B · Vidriera">
 <a class="saltar" href="#principal">Saltar al contenido</a>
 <div class="nota">Prueba de diseño A · productos reales; fotos y rubros de muestra</div>
-<div class="aviso">Las solicitudes las confirma Nobel; no se cobra online · <a href="#maneras">Cómo pedir</a></div>
+<div class="aviso"><b>Black Friday mayorista</b> (ejemplo): 15% en artículos seleccionados hasta el lunes 30 · <a href="#ofertas">Ver ofertas</a></div>
 <header class="cabecera">
   <div class="env cab">
     <div class="cab__izq">
@@ -230,7 +249,7 @@ footer li a:hover { text-decoration: underline; text-underline-offset: 4px; }
       </form>
       <a class="ico solo-cel" href="#llegados" data-menu="buscar" aria-label="Buscar"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></a>
       <a class="ico solo-compu" href="#comercio" aria-label="Mi cuenta"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></a>
-      <a class="ico solo-compu" href="#llegados" aria-label="Mi solicitud"><svg viewBox="0 0 24 24"><path d="M6 7h12l-1 13H7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg><b data-cuenta hidden>0</b></a>
+      <a class="ico solo-compu" href="#llegados" data-carrito aria-label="Mi solicitud"><svg viewBox="0 0 24 24"><path d="M6 7h12l-1 13H7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg><b data-cuenta hidden>0</b></a>
     </div>
   </div>
   <nav class="rub" aria-label="Rubros"><ul>
@@ -249,6 +268,27 @@ footer li a:hover { text-decoration: underline; text-underline-offset: 4px; }
       <a class="enlace" href="#comercio">Soy comercio, quiero ingresar <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
     </div>
   </div></div>
+</section>
+
+<div class="cinta-mov cinta-a" role="region" aria-label="Novedades de la semana">
+  <div class="cinta-mov__pista"><span>Black Friday mayorista</span><span>15% en artículos seleccionados</span><span>10% más con el código NOBEL10</span><span>Hasta el lunes 30 a las 23:59</span><span>Retiro en San Rafael o con tu viajante</span></div>
+  <button class="cinta-mov__pausa" type="button" aria-pressed="false" aria-label="Pausar la cinta"><svg viewBox="0 0 24 24" aria-hidden="true" width="16" height="16" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg></button>
+</div>
+
+<section class="secc env" id="ofertas" data-entra>
+  <div class="bf">
+    <div class="bf__lado">
+      <span class="ejemplo" data-e>Oferta de ejemplo: las reales las define Nobel</span>
+      <h2 data-e>Black Friday mayorista</h2>
+      <p data-e>15% en artículos seleccionados, con precio de lista al día. Termina el lunes 30 a las 23:59.</p>
+      <div data-e><div class="regresiva" data-regresiva role="timer" aria-label="Tiempo que falta para que termine la oferta de ejemplo">
+        <div><b data-u="d">3</b><span>días</span></div><div><b data-u="h">00</b><span>horas</span></div><div><b data-u="m">00</b><span>min</span></div><div><b data-u="s">00</b><span>seg</span></div>
+      </div></div>
+      <p class="bf__cod" data-e>Y en tu solicitud, <b>NOBEL10</b> te da 10% más.</p>
+      <button class="brillo" type="button" data-carrito data-e>Ver mi solicitud <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+    </div>
+    <div class="bf__ofertas" data-ofertas="6"></div>
+  </div>
 </section>
 
 <section class="carril" id="rubros" data-carril>
@@ -272,6 +312,15 @@ footer li a:hover { text-decoration: underline; text-underline-offset: 4px; }
   <a href="#" data-e><div class="trip__ft"><img data-parallax="7" src="assets/fotos/modern-pantry-utensil-kitchen.webp" alt="Mesada blanca con utensilios de madera y frascos"></div><div class="trip__pie"><h3>Madera y natural</h3><span class="flecha"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></a>
   <a href="#" data-e><div class="trip__ft"><img data-parallax="7" src="assets/fotos/white-coffee-mug-begin-written.webp" alt="Taza blanca sobre una mesa de madera"></div><div class="trip__pie"><h3>La mesa del desayuno</h3><span class="flecha"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></a>
 </section>
+
+<section class="secc numeros" aria-labelledby="t-numeros"><div class="env" data-entra>
+  <h2 id="t-numeros" data-e>Nobel en números</h2>
+  <div class="cifras">
+    <p class="cifra" data-e><b data-contar="7410">7.410</b><span>artículos en el catálogo, con el stock de Nobel</span></p>
+    <p class="cifra" data-e><b data-contar="4">4</b><span>zonas con viajante: San Rafael, San Luis, Neuquén y Zapala</span></p>
+    <p class="cifra" data-e><b data-contar="1">1</b><span>solo pedido por WhatsApp, que Nobel confirma</span></p>
+  </div>
+</div></section>
 
 <section class="secc llegados" id="llegados"><div class="env llg" data-entra>
   <div class="llg__lado">
@@ -310,6 +359,15 @@ footer li a:hover { text-decoration: underline; text-underline-offset: 4px; }
     <div class="local__datos" data-e><p>Ortiz de Rosas 62, San Rafael, Mendoza. Pasá a ver la mercadería o a retirar tu pedido. Horarios a confirmar con Nobel.</p><a class="boton" href="#">Cómo llegar <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
   </div>
 </section>
+<section class="otra"><div class="env otra-prueba" data-entra>
+  <div class="otra-prueba__txt">
+  <h2 data-e>¿Y la otra opción?</h2>
+  <p data-e>La prueba B vende distinto: vidriera oscura, letras grandes y el recorrido de los viajantes, pensada para el comercio que compra por volumen.</p>
+  <div class="acc" data-e><a class="boton" href="b-vidriera.html">Ver la prueba B <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="enlace" href="index.html">Volver a la portada <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+
+  </div>
+  <a class="otra-prueba__ft" href="b-vidriera.html" aria-label="Abrir la otra prueba" data-e><img src="assets/fotos/dinnerware-setup-unsplash.jpg" alt="" loading="lazy"></a>
+</div></section>
 </main>
 
 <footer><div class="env">
@@ -327,6 +385,7 @@ footer li a:hover { text-decoration: underline; text-underline-offset: 4px; }
 <script src="assets/vendor/ScrollTrigger.min.js"></script>
 <script src="assets/vendor/SplitText.min.js"></script>
 <script src="assets/vendor/lenis.min.js"></script>
+<script src="assets/venta.js"></script>
 <script src="assets/comun.js"></script>
 </body>
 </html>

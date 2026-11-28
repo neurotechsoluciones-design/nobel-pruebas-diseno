@@ -12,6 +12,7 @@
     ['22465', 'Sartén de acero inoxidable prof. 20 cm', 'Ollas y sartenes'], ['206', 'Asiento de bebé para bañera 126 Colom', 'Bebés'],
     ['368', 'Bañera 099 Baby Cool Colom', 'Bebés'], ['370', 'Bañera 125 italiana Colom', 'Bebés'],
   ];
+  window.NOBEL_P = P;
   document.querySelectorAll('[data-productos]').forEach((box) => {
     const n = +box.dataset.productos || P.length, tpl = box.dataset.plantilla || 'a';
     box.innerHTML = P.slice(0, n).map((p, i) => `
@@ -19,7 +20,7 @@
         <div class="prod__ft"><img src="assets/logo-nobel.webp" alt="" width="733" height="493" loading="lazy">${i < 3 ? '<span class="prod__nuevo">Nuevo</span>' : ''}</div>
         <div class="prod__cu"><span class="prod__cod">${p[2]} · cód. ${p[0]}</span><h3 class="prod__nom">${p[1]}</h3>
         <div class="prod__pie"><span class="prod__pr">Precio a confirmar</span>
-        <button class="${tpl === 'b' ? 'boton boton--chico' : 'mas'}" type="button" aria-label="Agregar ${p[1]} a la solicitud">${tpl === 'b' ? 'Agregar' : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>'}</button></div></div>
+        <button class="${tpl === 'b' ? 'boton boton--chico' : 'mas'}" type="button" data-agregar="${p[0]}" aria-label="Agregar ${p[1]} a la solicitud">${tpl === 'b' ? 'Agregar' : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>'}</button></div></div>
       </article>`).join('');
   });
 
@@ -50,6 +51,7 @@
         <li><a class="fuerte" href="#comercio" data-cierra>Soy comercio: ingresar</a></li>
       </ul></nav>
       ${btnPaleta()}
+      ${cfg.otra ? `<a class="menu__otra" href="${cfg.otra}">${cfg.otraNombre} ${flecha}</a><a class="menu__otra menu__otra--suave" href="index.html">Volver a la portada</a>` : ''}
     </div>`;
   document.body.append(dlg);
   const abrir = (foco) => { if (dlg.open) return; dlg.showModal(); document.body.style.overflow = 'hidden'; if (foco) dlg.querySelector(foco)?.focus(); };
@@ -66,7 +68,7 @@
     <a href="#principal" class="actual"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 4l9 7v9h-6v-6H9v6H3z"/></svg>Inicio</a>
     <button type="button" data-menu><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Rubros</button>
     <button type="button" data-menu="buscar">${lupa}Buscar</button>
-    <a href="#llegados"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h12l-1 13H7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>Solicitud<b data-cuenta hidden>0</b></a>
+    <button type="button" data-carrito><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h12l-1 13H7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>Solicitud<b data-cuenta hidden>0</b></button>
     <a href="#comercio"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Cuenta</a>`;
   document.body.append(barra);
   const marcarBarra = () => {
@@ -76,7 +78,7 @@
   };
 
   /* Cambio de colores: Nobel (aprobada) o la paleta propia de la prueba; se recuerda entre páginas */
-  document.querySelector('.nota')?.insertAdjacentHTML('beforeend', btnPaleta());
+  document.querySelector('.nota')?.insertAdjacentHTML('beforeend', btnPaleta() + (cfg.otra ? `<a class="nota__ir" href="index.html">Portada</a><a class="nota__ir nota__ir--fuerte" href="${cfg.otra}">${cfg.otraNombre} ${flecha}</a>` : ''));
   document.addEventListener('click', (e) => {
     if (!e.target.closest('[data-paleta-btn]')) return;
     html.dataset.paleta = html.dataset.paleta === 'prueba' ? 'nobel' : 'prueba';
@@ -107,13 +109,6 @@
     f.addEventListener('submit', (e) => { e.preventDefault(); run(); (document.querySelector(f.dataset.ir || f.dataset.busca)).scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }); });
   });
 
-  /* Agregar a la solicitud: contador real en el ícono */
-  let cuenta = 0;
-  document.addEventListener('click', (e) => {
-    const b = e.target.closest('.prod button'); if (!b) return;
-    cuenta++; document.querySelectorAll('[data-cuenta]').forEach((c) => { c.textContent = cuenta; c.hidden = false; });
-    b.classList.add('ok'); setTimeout(() => b.classList.remove('ok'), 900);
-  });
 
   if (!window.gsap || !window.ScrollTrigger || reduce) return;
   gsap.registerPlugin(ScrollTrigger);

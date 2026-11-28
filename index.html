@@ -7,39 +7,69 @@
 <title>Nobel · Dos pruebas de diseño</title>
 <style>
 @font-face { font-family: Lato; font-weight: 400; src: url("assets/fuentes/Lato-400.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: Lato; font-weight: 700; src: url("assets/fuentes/Lato-700.woff2") format("woff2"); font-display: swap; }
 @font-face { font-family: Lato; font-weight: 900; src: url("assets/fuentes/Lato-900.woff2") format("woff2"); font-display: swap; }
 * { box-sizing: border-box; }
-body { margin: 0; font: 400 1.0625rem/1.55 Lato, system-ui, sans-serif; color: #1c2544; background: #f3f3f1; }
+body { margin: 0; font: 400 1.0625rem/1.55 Lato, system-ui, sans-serif; color: #2f3138; background: #f2e8da; }
 main { max-width: 1280px; margin: 0 auto; padding: clamp(32px, 6vw, 88px) clamp(16px, 3vw, 44px); }
 img.logo { height: 64px; width: auto; }
-h1 { font-size: clamp(2.2rem, 5vw, 4.2rem); line-height: 1; letter-spacing: -.03em; margin: 28px 0 14px; font-weight: 900; }
-main > p { font-size: 1.25rem; max-width: 52ch; margin: 0; }
-.dos { display: grid; gap: 20px; margin-top: 48px; }
-@media (min-width: 800px) { .dos { grid-template-columns: 1fr 1fr; } }
-.op { display: grid; grid-template-rows: auto 1fr; text-decoration: none; color: inherit; background: #fff; overflow: hidden; transition: transform .3s cubic-bezier(.2,.7,.2,1); }
+h1 { font-size: clamp(2.2rem, 5vw, 4.2rem); line-height: 1; letter-spacing: -.03em; margin: 28px 0 14px; font-weight: 900; color: #1d2f5e; }
+main > p { font-size: 1.25rem; max-width: 56ch; margin: 0; }
+.dos { display: grid; gap: 20px; margin-top: 48px; align-items: stretch; }
+@media (min-width: 860px) { .dos { grid-template-columns: 1fr 1fr; } }
+.op { display: flex; flex-direction: column; background: #fff; border-radius: 22px; overflow: hidden; box-shadow: 0 16px 26px -18px rgb(0 0 0 / .35); transition: transform .3s cubic-bezier(.2,.7,.2,1); }
 .op:hover { transform: translateY(-6px); }
-.op:focus-visible { outline: 3px solid #273d79; outline-offset: 4px; }
-.op .ft { aspect-ratio: 16 / 10; overflow: hidden; }
+.op .ft { aspect-ratio: 16 / 9; overflow: hidden; display: block; }
 .op img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s cubic-bezier(.2,.7,.2,1); }
 .op:hover img { transform: scale(1.05); }
-.op div.tx { padding: 24px; display: grid; gap: 8px; }
-.op h2 { margin: 0; font-size: clamp(1.6rem, 2.6vw, 2.2rem); line-height: 1.05; font-weight: 900; }
-.op span { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; margin-top: 6px; padding: 0 22px; background: #273d79; color: #fff; font-weight: 900; justify-self: start; }
-.op.b span { background: #ffc24b; color: #000; border-radius: 999px; }
-.pie { margin-top: 48px; font-size: .9375rem; max-width: 70ch; }
+.op .tx { padding: 24px; display: flex; flex-direction: column; gap: 14px; flex: 1; }
+.op h2 { margin: 0; font-size: clamp(1.6rem, 2.6vw, 2.2rem); line-height: 1.05; font-weight: 900; color: #1d2f5e; }
+.op .lema { font-size: 1.125rem; font-weight: 700; margin: 0; }
+.op dl { margin: 0; display: grid; gap: 10px; }
+.op dt { font-weight: 900; color: #1d2f5e; }
+.op dd { margin: 0; }
+.op .ir { margin-top: auto; display: inline-flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 56px; padding: 0 8px 0 24px; border-radius: 999px; background: #273d79; color: #fff; font-weight: 900; font-size: 1.0625rem; text-decoration: none; align-self: flex-start; }
+.op .ir i { width: 42px; height: 42px; border-radius: 50%; background: #fff; color: #273d79; display: grid; place-items: center; transition: transform .35s; }
+.op .ir svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.4; }
+.op .ir:hover i { transform: rotate(-45deg); }
+.op .ir:focus-visible { outline: 3px solid #273d79; outline-offset: 4px; }
+.op.b .ir { background: #11152a; } .op.b .ir i { background: #ffc24b; color: #000; }
+.pie { margin-top: 40px; font-size: .9375rem; max-width: 72ch; }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
 </head>
 <body>
 <main>
   <img class="logo" src="assets/logo-nobel.webp" alt="Nobel Bazar" width="733" height="493">
-  <h1>Dos pruebas de diseño para elegir</h1>
-  <p>Las dos muestran lo mismo con estilos distintos. Abrí cada una, bajá hasta el final y contanos cuál te gusta más, o qué te gusta de cada una.</p>
+  <h1>Dos maneras de vender, para elegir</h1>
+  <p>No es solo cómo se ve: cada prueba le habla distinto al comercio y lo lleva a pedir de otra forma. Abrí cada una, recorrela hasta el final y contanos cuál se parece más a Nobel, o qué te gusta de cada una. Desde adentro se puede pasar de una a la otra.</p>
   <div class="dos">
-    <a class="op" href="a-revista.html"><div class="ft"><img src="assets/fotos/pan-pot-kitchen.webp" alt=""></div><div class="tx"><h2>A · Revista</h2><p>Clara y tranquila, con fotos grandes y una fila de rubros que avanza al bajar.</p><span>Ver la prueba A →</span></div></a>
-    <a class="op b" href="b-vidriera.html"><div class="ft"><img src="assets/fotos/dinnerware-setup-unsplash.jpg" alt=""></div><div class="tx"><h2>B · Vidriera</h2><p>Oscura y enérgica, con letras grandes, amarillo y el recorrido de los viajantes.</p><span>Ver la prueba B →</span></div></a>
+    <article class="op">
+      <a class="ft" href="a-revista.html" tabindex="-1" aria-hidden="true"><img src="assets/fotos/pan-pot-kitchen.webp" alt=""></a>
+      <div class="tx">
+        <h2>A · Revista</h2>
+        <p class="lema">Inspira y acompaña: el comercio recorre el catálogo con calma.</p>
+        <dl>
+          <div><dt>Cómo comunica</dt><dd>Fotos grandes, mucho aire y textos cortos, como una revista de cocina. Transmite confianza y calidad.</dd></div>
+          <div><dt>Cómo vende</dt><dd>Muestra ideas por ambiente («para equipar la cocina») para que el cliente sume artículos que no tenía pensados. Ideal para el comercio que arma surtido.</dd></div>
+        </dl>
+        <a class="ir" href="a-revista.html">Ver la prueba A <i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a>
+      </div>
+    </article>
+    <article class="op b">
+      <a class="ft" href="b-vidriera.html" tabindex="-1" aria-hidden="true"><img src="assets/fotos/dinnerware-setup-unsplash.jpg" alt=""></a>
+      <div class="tx">
+        <h2>B · Vidriera</h2>
+        <p class="lema">Empuja a la acción: el comercio entra, ve la oferta y pide.</p>
+        <dl>
+          <div><dt>Cómo comunica</dt><dd>Fondo oscuro, letras enormes y amarillo, como una vidriera con carteles. Transmite energía, precio y volumen.</dd></div>
+          <div><dt>Cómo vende</dt><dd>Ofertas y cuenta regresiva bien a la vista, rubros grandes y el recorrido de los viajantes. Ideal para el comercio que repone rápido y compra por cantidad.</dd></div>
+        </dl>
+        <a class="ir" href="b-vidriera.html">Ver la prueba B <i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a>
+      </div>
+    </article>
   </div>
-  <p class="pie">Los productos son reales; las fotos son de muestra (de uso libre, no son de Nobel) y los nombres de los rubros también. Los precios todavía no se muestran.</p>
+  <p class="pie">Las dos tienen lo mismo para probar: buscador, menú, solicitud con código de descuento (probá NOBEL10) y una oferta de Black Friday con reloj. Los productos y los precios de lista son reales; las ofertas, el código y las fotos son de ejemplo. Arriba de cada prueba hay un botón para verla con otros colores.</p>
 </main>
 </body>
 </html>
