@@ -87,7 +87,7 @@
   };
   const FOTOS = ['1', '2', '20869', '19749', '20474', '22413', '22493', '22494', '22490', '22492', '22463', '22465', '368', '370', '22314', '20650'];
   /* Fotos de fondo blanco: toman el beige cálido de la tarjeta, como las fotos de producto de «Nobel Descubre» */
-  const BLANCAS = ['1', '2', '20869', '22463', '22465', '22492', '22493', '22494'];
+  const BLANCAS = ['1', '2', '20869', '22463', '22465', '22492', '22493', '22494', '22490', '20650'];
   window.NOBEL_ILU = (cod, nombre) => {
     if (FOTOS.includes(cod)) return `<img class="foto${BLANCAS.includes(cod) ? ' foto--blanca' : ''}" src="assets/fotos/prod-${cod}.s400.webp" srcset="assets/fotos/prod-${cod}.s400.webp 400w, assets/fotos/prod-${cod}.sq.webp 800w" sizes="(min-width: 1100px) 260px, 50vw" alt="${nombre} (foto ilustrativa)" width="800" height="800" loading="lazy" decoding="async">`;
     const d = I[COD[cod]];
