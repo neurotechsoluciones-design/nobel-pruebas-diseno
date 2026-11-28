@@ -228,6 +228,23 @@ footer li a:hover { color: var(--acento); }
 .datos .cifra span { color: #000; }
 .datos h2 { font-size: var(--t-titulo); text-transform: uppercase; color: #000; margin-bottom: 28px; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } html { scroll-behavior: auto; } }
+
+/* Portada (pedido de Vanesa, 2026-11-28): su collage recortado en piezas que flotan, con el texto animado */
+.portada { background: #b6daea; color: var(--azul); overflow: hidden; }
+.portada__env { display: grid; gap: clamp(28px, 4vw, 56px); align-items: center; padding-block: clamp(32px, 5vw, 72px); }
+@media (min-width: 900px) { .portada__env { grid-template-columns: .85fr 1.15fr; min-height: min(78svh, 760px); } }
+.portada__txt { display: grid; gap: 22px; justify-items: start; }
+.portada__logo { width: clamp(170px, 22vw, 300px); height: auto; }
+.portada h1 { font-size: clamp(2.6rem, 6.4vw, 6rem); line-height: .95; letter-spacing: -.03em; color: var(--azul); text-transform: none; }
+.portada p { font-size: var(--t-lead); max-width: 30ch; color: #1d2b52; }
+.portada .heroe__acc { margin-top: 6px; }
+.collage { position: relative; aspect-ratio: 750 / 736; width: min(100%, 66svh, 640px); justify-self: center; }
+.pz { position: absolute; left: var(--x); top: var(--y); width: var(--w); height: auto; filter: drop-shadow(0 18px 28px rgb(29 47 94 / .2)); animation: flota 7s ease-in-out infinite; }
+.pz--prep { animation-duration: 6.4s; animation-delay: -1s; } .pz--mesa { animation-duration: 8s; z-index: 1; }
+.pz--madera { animation-duration: 6.8s; animation-delay: -3s; } .pz--disfrutar { animation-duration: 7.4s; animation-delay: -2s; z-index: 2; }
+@keyframes flota { 0%, 100% { translate: 0 0; rotate: 0deg; } 50% { translate: 0 -12px; rotate: .6deg; } }
+@media (prefers-reduced-motion: reduce) { .pz { animation: none; } }
+.heroe--tiles .tiles { margin-top: 0; }
 </style>
 </head>
 <body data-rubros="#favoritos" data-lista="#grid" data-pedir="#ruta" data-zonas="#ruta" data-paleta-nombre="vidriera" data-otra="a-revista.html" data-otra-nombre="Ver la prueba A · Revista">
@@ -255,19 +272,24 @@ footer li a:hover { color: var(--acento); }
 </header>
 
 <main id="principal">
-<section class="heroe"><div class="env">
-  <h1 data-titulo>Todo el bazar para tu negocio</h1>
-  <div class="heroe__fila">
-    <p data-sube>Ollas, vajilla, mate y todo lo del mostrador, con precios por lista para comercios de San Rafael, Neuquén, San Luis y Zapala.</p>
+<section class="portada" aria-labelledby="portada-t"><div class="env portada__env">
+  <div class="portada__txt">
+    <img class="portada__logo" src="assets/logo-nobel.webp" alt="Nobel Bazar" width="733" height="493" data-sube>
+    <h1 id="portada-t" data-titulo>Todo para tu casa</h1>
+    <p data-sube>Detalles que inspiran tu día a día. Ollas, vajilla, mate y todo lo del mostrador, con precios por lista para comercios.</p>
     <div class="heroe__acc" data-sube>
       <a class="boton" href="#favoritos">Ver productos <i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a>
       <a class="boton boton--blanco" href="#comercio">Ingresar <i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a>
     </div>
   </div>
+  <div class="collage" data-collage aria-hidden="true"><img class="pz pz--prep" src="assets/fotos/hero-collage-prep.webp" alt="" style="--x:57.33%;--y:0%;--w:42.67%" decoding="async" fetchpriority="high"><img class="pz pz--mesa" src="assets/fotos/hero-collage-mesa.webp" alt="" style="--x:0%;--y:30.98%;--w:69.6%" decoding="async" fetchpriority="high"><img class="pz pz--madera" src="assets/fotos/hero-collage-madera.webp" alt="" style="--x:70.93%;--y:34.24%;--w:29.07%" decoding="async" fetchpriority="high"><img class="pz pz--disfrutar" src="assets/fotos/hero-collage-disfrutar.webp" alt="" style="--x:51.2%;--y:70.38%;--w:48.8%" decoding="async" fetchpriority="high"></div>
+</div></section>
+
+<section class="heroe heroe--tiles"><div class="env">
   <div class="tiles" data-entra>
     <a class="tile" href="#" data-e><img data-parallax="6" src="assets/fotos/pan-pot-kitchen-w1280.webp" srcset="assets/fotos/pan-pot-kitchen-w640.webp 640w, assets/fotos/pan-pot-kitchen-w1280.webp 1280w" sizes="(min-width: 900px) 50vw, 100vw" width="1024" height="681" alt="Ollas de hierro esmaltado rojas y negras" fetchpriority="high" decoding="async"><div class="tile__pie"><div><h2>Cocción</h2><p>Ollas, sartenes y asaderas</p></div><span class="redondo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></a>
-    <a class="tile" href="#" data-e><img data-parallax="6" src="assets/fotos/dinnerware-setup-unsplash-w1280.webp" srcset="assets/fotos/dinnerware-setup-unsplash-w640.webp 640w, assets/fotos/dinnerware-setup-unsplash-w1280.webp 1280w" sizes="(min-width: 900px) 50vw, 100vw" width="1280" height="853" alt="Platos grises apilados con cubiertos" loading="lazy" decoding="async"><div class="tile__pie"><div><h2>Mesa</h2><p>Platos, bowls y tazas</p></div><span class="redondo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></a>
-    <a class="tile" href="#" data-e><img data-parallax="6" src="assets/fotos/ingredients-in-a-vintage-kitchen-w1280.webp" srcset="assets/fotos/ingredients-in-a-vintage-kitchen-w640.webp 640w, assets/fotos/ingredients-in-a-vintage-kitchen-w1280.webp 1280w" sizes="(min-width: 900px) 50vw, 100vw" width="1024" height="508" alt="Frascos herméticos con harina y legumbres" loading="lazy" decoding="async"><div class="tile__pie"><div><h2>Orden</h2><p>Frascos y contenedores</p></div><span class="redondo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></a>
+    <a class="tile" href="#" data-e><img data-parallax="6" src="assets/fotos/rubro-vajilla-w1280.webp" srcset="assets/fotos/rubro-vajilla-w640.webp 640w, assets/fotos/rubro-vajilla-w1280.webp 736w" sizes="(min-width: 900px) 50vw, 100vw" width="736" height="1104" alt="Mesa puesta con platos y bowls blancos" loading="lazy" decoding="async"><div class="tile__pie"><div><h2>Mesa</h2><p>Platos, bowls y tazas</p></div><span class="redondo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></a>
+    <a class="tile" href="#" data-e><img data-parallax="6" src="assets/fotos/rubro-organizacion-w1280.webp" srcset="assets/fotos/rubro-organizacion-w640.webp 640w, assets/fotos/rubro-organizacion-w1280.webp 1024w" sizes="(min-width: 900px) 50vw, 100vw" width="1024" height="1024" alt="Recipientes y organizadores de cocina" loading="lazy" decoding="async"><div class="tile__pie"><div><h2>Orden</h2><p>Frascos y contenedores</p></div><span class="redondo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></a>
   </div>
 </div></section>
 
@@ -300,11 +322,11 @@ footer li a:hover { color: var(--acento); }
 <section class="secc env" id="favoritos" data-entra>
   <div class="cabeza"><div><h2 data-e>Rubros favoritos</h2><p data-e>Lo más pedido por los comercios.</p></div><a class="boton boton--blanco" href="#" data-e>Ver todos los rubros <i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a></div>
   <div class="favs">
-    <a class="fav" href="#" data-e><div class="fav__ft"><img data-parallax="5" src="assets/fotos/rubro-mate-w1280.webp" srcset="assets/fotos/rubro-mate-w640.webp 640w, assets/fotos/rubro-mate-w1280.webp 1280w" sizes="(min-width: 900px) 50vw, 100vw" width="1280" height="853" alt="Mate tallado con bombilla de metal" loading="lazy" decoding="async"></div><div class="fav__pie"><div><h3>Mate</h3><p>Mates, bombillas y yerberas</p></div><span class="redondo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></a>
-    <a class="fav" href="#" data-e><div class="fav__ft"><img src="assets/fotos/rubro-ollas-w1280.webp" srcset="assets/fotos/rubro-ollas-w640.webp 640w, assets/fotos/rubro-ollas-w1280.webp 1280w" sizes="(min-width: 900px) 50vw, 100vw" width="1280" height="853" alt="Sartén antiadherente" loading="lazy" decoding="async"></div><div class="fav__pie"><div><h3>Sartenes</h3><p>Teflón, hierro y acero</p></div><span class="redondo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></a>
-    <a class="fav" href="#" data-e><div class="fav__ft"><img src="assets/fotos/rubro-termos-w1280.webp" srcset="assets/fotos/rubro-termos-w640.webp 640w, assets/fotos/rubro-termos-w1280.webp 1280w" sizes="(min-width: 900px) 50vw, 100vw" width="1280" height="853" alt="Jarra térmica bordó" loading="lazy" decoding="async"></div><div class="fav__pie"><div><h3>Termos y jarras</h3><p>Para el mate y el café</p></div><span class="redondo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></a>
-    <a class="fav" href="#" data-e><div class="fav__ft"><img src="assets/fotos/rubro-ceramica-w1280.webp" srcset="assets/fotos/rubro-ceramica-w640.webp 640w, assets/fotos/rubro-ceramica-w1280.webp 1280w" sizes="(min-width: 900px) 50vw, 100vw" width="1280" height="853" alt="Bowl de cerámica oscura" loading="lazy" decoding="async"></div><div class="fav__pie"><div><h3>Cerámica</h3><p>Bowls y fuentes</p></div><span class="redondo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></a>
-    <a class="fav" href="#" data-e><div class="fav__ft"><img src="assets/fotos/rubro-utensilios-w1280.webp" srcset="assets/fotos/rubro-utensilios-w640.webp 640w, assets/fotos/rubro-utensilios-w1280.webp 1280w" sizes="(min-width: 900px) 50vw, 100vw" width="1280" height="853" alt="Utensilios en un escurridor" loading="lazy" decoding="async"></div><div class="fav__pie"><div><h3>Utensilios</h3><p>Espátulas, pinzas y escurridores</p></div><span class="redondo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></a>
+    <a class="fav" href="#" data-e><div class="fav__ft"><img data-parallax="5" src="assets/fotos/rubro-mate-w1280.webp" srcset="assets/fotos/rubro-mate-w640.webp 640w, assets/fotos/rubro-mate-w1280.webp 1200w" sizes="(min-width: 900px) 50vw, 100vw" width="1200" height="1600" alt="Mate de acero con bombilla y termo cebando" loading="lazy" decoding="async"></div><div class="fav__pie"><div><h3>Mate</h3><p>Mates, bombillas y yerberas</p></div><span class="redondo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></a>
+    <a class="fav" href="#" data-e><div class="fav__ft"><img src="assets/fotos/rubro-ollas-w1280.webp" srcset="assets/fotos/rubro-ollas-w640.webp 640w, assets/fotos/rubro-ollas-w1280.webp 735w" sizes="(min-width: 900px) 50vw, 100vw" width="735" height="1103" alt="Juego de ollas y sartenes verdes con mango de madera" loading="lazy" decoding="async"></div><div class="fav__pie"><div><h3>Sartenes</h3><p>Teflón, hierro y acero</p></div><span class="redondo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></a>
+    <a class="fav" href="#" data-e><div class="fav__ft"><img src="assets/fotos/rubro-termos-w1280.webp" srcset="assets/fotos/rubro-termos-w640.webp 640w, assets/fotos/rubro-termos-w1280.webp 1024w" sizes="(min-width: 900px) 50vw, 100vw" width="1024" height="1363" alt="Jarras térmicas negra y blanca con manija de madera" style="object-position:50% 25%" loading="lazy" decoding="async"></div><div class="fav__pie"><div><h3>Termos y jarras</h3><p>Para el mate y el café</p></div><span class="redondo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></a>
+    <a class="fav" href="#" data-e><div class="fav__ft"><img src="assets/fotos/rubro-ceramica-w1280.webp" srcset="assets/fotos/rubro-ceramica-w640.webp 640w, assets/fotos/rubro-ceramica-w1280.webp 1280w" sizes="(min-width: 900px) 50vw, 100vw" width="1280" height="1714" alt="Manos sosteniendo vasos de cerámica esmaltada" loading="lazy" decoding="async"></div><div class="fav__pie"><div><h3>Cerámica</h3><p>Bowls y fuentes</p></div><span class="redondo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></a>
+    <a class="fav" href="#" data-e><div class="fav__ft"><img src="assets/fotos/rubro-utensilios-w1280.webp" srcset="assets/fotos/rubro-utensilios-w640.webp 640w, assets/fotos/rubro-utensilios-w1280.webp 735w" sizes="(min-width: 900px) 50vw, 100vw" width="735" height="1094" alt="Utensilios de silicona color arena sobre la mesada" loading="lazy" decoding="async"></div><div class="fav__pie"><div><h3>Utensilios</h3><p>Espátulas, pinzas y escurridores</p></div><span class="redondo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></a>
   </div>
 </section>
 
@@ -379,5 +401,12 @@ footer li a:hover { color: var(--acento); }
 <script src="assets/ilustras.js"></script>
 <script src="assets/venta.js"></script>
 <script src="assets/comun.js"></script>
+<script>
+/* Portada: las piezas del collage entran una por una y después quedan flotando (la flotación es CSS) */
+(() => {
+  if (!window.gsap || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  gsap.from('[data-collage] .pz', { opacity: 0, y: 60, scale: .92, duration: 1.1, ease: 'power3.out', stagger: .14, delay: .25 });
+})();
+</script>
 </body>
 </html>

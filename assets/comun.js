@@ -37,7 +37,7 @@
   const lupa = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>';
   const RUB = [
     ['Ollas y sartenes', 'rubro-ollas.webp'], ['Vajilla', 'rubro-vajilla.webp'], ['Mate', 'rubro-mate.webp'],
-    ['Café y té', 'free-milk-pouring-coffee-mug.webp'], ['Termos y jarras', 'rubro-termos.webp'], ['Organización', 'ingredients-in-a-vintage-kitchen.webp'],
+    ['Café y té', 'free-milk-pouring-coffee-mug.webp'], ['Termos y jarras', 'rubro-termos.webp'], ['Organización', 'rubro-organizacion.webp'],
     ['Utensilios', 'rubro-utensilios.webp'], ['Cerámica', 'rubro-ceramica.webp'],
   ];
   const nombrePaleta = () => html.dataset.paleta === 'prueba' ? (cfg.paletaNombre || 'de la prueba') : 'Nobel';
