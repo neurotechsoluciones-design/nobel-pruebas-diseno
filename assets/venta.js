@@ -21,7 +21,7 @@
   const conDesc = (p) => Math.round(p * (100 - OFERTA_PCT)) / 100;
   const buscar = (id) => {
     const o = OF.find((x) => x[0] === id); if (o) return { id, nombre: o[1], precio: conDesc(o[3]) };
-    const p = (window.NOBEL_P || []).find((x) => x[0] === id); return p ? { id, nombre: p[1], precio: null } : null;
+    const p = (window.NOBEL_P || []).find((x) => x[0] === id); return p ? { id, nombre: p[1], precio: p[3] ?? null } : null;
   };
 
   $$('[data-ofertas]').forEach((box) => {

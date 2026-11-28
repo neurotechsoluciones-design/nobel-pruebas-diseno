@@ -4,18 +4,19 @@
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const norm = (s) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
 
-  /* Productos de muestra (reales de Corso, sin foto todavía) */
+  /* Productos de muestra: reales de Corso, con su precio de lista contado (base de pruebas, 27/11); sin foto todavía */
   const P = [
-    ['22493', 'Enrulador de manteca 396D', 'Cocina'], ['22494', 'Mandolina 870E', 'Cocina'],
-    ['22490', 'Molde Airfire red 24 cm', 'Repostería'], ['22492', 'Termómetro de cocina digital', 'Cocina'],
-    ['22462', 'Pinza parrillera de silicona 98091', 'Utensilios'], ['22463', 'Sartén de teflón Attrayant 24 cm', 'Ollas y sartenes'],
-    ['22465', 'Sartén de acero inoxidable prof. 20 cm', 'Ollas y sartenes'], ['206', 'Asiento de bebé para bañera 126 Colom', 'Bebés'],
-    ['368', 'Bañera 099 Baby Cool Colom', 'Bebés'], ['370', 'Bañera 125 italiana Colom', 'Bebés'],
+    ['22493', 'Enrulador de manteca 396D', 'Cocina', 1652.29], ['22494', 'Mandolina 870E', 'Cocina', 18036.29],
+    ['22490', 'Molde Airfire red 24 cm', 'Repostería', 4746.99], ['22492', 'Termómetro de cocina digital', 'Cocina', 22836.80],
+    ['22462', 'Pinza parrillera de silicona 98091', 'Utensilios', 4380.86], ['22463', 'Sartén de teflón Attrayant 24 cm', 'Ollas y sartenes', 26291.20],
+    ['22465', 'Sartén de acero inoxidable prof. 20 cm', 'Ollas y sartenes', 53384.10], ['206', 'Asiento de bebé para bañera 126 Colom', 'Bebés', 19756.37],
+    ['368', 'Bañera 099 Baby Cool Colom', 'Bebés', 24527.35], ['370', 'Bañera 125 italiana Colom', 'Bebés', 18302.36],
   ];
   window.NOBEL_P = P;
   document.querySelectorAll('[data-productos]').forEach((box) => {
-    /* Misma tarjeta que las ofertas (relieve, destello, aviso): el precio depende de la lista de cada cliente, como en la app real */
+    /* Misma tarjeta que las ofertas (relieve, destello, aviso). Precio de lista contado; en la app real cada cliente ve el de su lista */
     const n = +box.dataset.productos || P.length;
+    const pesos = (v) => '$ ' + v.toLocaleString('es-AR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
     const candado = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
     const fl = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
     box.innerHTML = P.slice(0, n).map((p, i) => `
@@ -24,7 +25,7 @@
         <div class="oferta__cu">
           <span class="oferta__cod">cód. ${p[0]}</span>
           <h3 class="oferta__nom">${p[1]}</h3>
-          <p class="oferta__lista">${candado}<span><b>Tu precio al ingresar</b><small>según tu zona</small></span></p>
+          <p class="oferta__pr oferta__pr--lista"><b>${pesos(p[3])}</b><small>Lista contado · varía según tu zona</small></p>
           <button class="brillo" type="button" data-agregar="${p[0]}" aria-label="Agregar ${p[1]} a la solicitud">Agregar ${fl}</button>
         </div>
       </article>`).join('');

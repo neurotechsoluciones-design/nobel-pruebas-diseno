@@ -130,3 +130,8 @@ dialog.carrito::backdrop { background: rgb(10 14 30 / .55); }
 .oferta__lista span { display: grid; line-height: 1.25; }
 .oferta__lista b { font-size: .9375rem; font-weight: 900; color: var(--c-tinta); }
 .oferta__lista small { font-size: .8125rem; color: #555963; }
+
+.oferta__pr--lista { display: grid; gap: 2px; }
+.oferta__pr--lista b { color: var(--c-tinta); font-size: 1.375rem; }
+.oferta__pr--lista small { display: inline-flex; align-items: center; gap: 4px; font-size: .8125rem; color: #555963; }
+.oferta__pr--lista small svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2.2; }
