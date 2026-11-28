@@ -167,6 +167,14 @@
     });
   });
 
+  /* Seguinos en Instagram: cada foto se desplaza a distinta velocidad al bajar (profundidad) */
+  document.querySelectorAll('[data-insta]').forEach((sec) => {
+    sec.querySelectorAll('[data-vel]').forEach((f) => {
+      const v = +f.dataset.vel;
+      gsap.fromTo(f, { yPercent: -v }, { yPercent: v, ease: 'none', scrollTrigger: { trigger: sec, start: 'top bottom', end: 'bottom top', scrub: 0.4 } });
+    });
+  });
+
   /* Entradas: título, texto y fotos de cada sección, escalonados */
   document.querySelectorAll('[data-entra]').forEach((sec) => {
     const items = sec.querySelectorAll('[data-e]'); if (!items.length) return;
