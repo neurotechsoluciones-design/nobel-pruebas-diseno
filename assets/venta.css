@@ -120,3 +120,13 @@ dialog.carrito::backdrop { background: rgb(10 14 30 / .55); }
 .toast button { flex: none; min-height: 44px; padding: 0 16px; border: 0; border-radius: 999px; background: #fff; color: #14182b; font-weight: 900; cursor: pointer; }
 @media (max-width: 767px) { .toast { bottom: 84px; } }
 @media (prefers-reduced-motion: reduce) { dialog.carrito[open] { animation: none; } .toast, .brillo, .minimo__barra i { transition: none; } }
+
+/* ---------- Productos con la misma tarjeta que las ofertas ---------- */
+.oferta[hidden] { display: none; }
+.oferta__pct--nuevo { background: var(--c-marca); color: var(--c-marca-txt); font-size: .9375rem; }
+.oferta__rubro { position: absolute; right: 10px; bottom: 10px; background: #fff; color: var(--c-tinta); font-size: .8125rem; font-weight: 700; padding: 4px 10px; border-radius: 999px; box-shadow: 0 2px 6px rgb(0 0 0 / .12); }
+.oferta__lista { margin: auto 0 4px; display: flex; align-items: center; gap: 8px; }
+.oferta__lista svg { flex: none; width: 22px; height: 22px; fill: none; stroke: var(--c-marca); stroke-width: 2; }
+.oferta__lista span { display: grid; line-height: 1.25; }
+.oferta__lista b { font-size: .9375rem; font-weight: 900; color: var(--c-tinta); }
+.oferta__lista small { font-size: .8125rem; color: #555963; }

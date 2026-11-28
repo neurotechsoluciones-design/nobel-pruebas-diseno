@@ -14,13 +14,19 @@
   ];
   window.NOBEL_P = P;
   document.querySelectorAll('[data-productos]').forEach((box) => {
-    const n = +box.dataset.productos || P.length, tpl = box.dataset.plantilla || 'a';
+    /* Misma tarjeta que las ofertas (relieve, destello, aviso): el precio depende de la lista de cada cliente, como en la app real */
+    const n = +box.dataset.productos || P.length;
+    const candado = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
+    const fl = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
     box.innerHTML = P.slice(0, n).map((p, i) => `
-      <article class="prod" data-txt="${norm(p[0] + ' ' + p[1] + ' ' + p[2])}" data-e>
-        <div class="prod__ft"><img src="assets/logo-nobel.webp" alt="" width="733" height="493" loading="lazy">${i < 3 ? '<span class="prod__nuevo">Nuevo</span>' : ''}</div>
-        <div class="prod__cu"><span class="prod__cod">${p[2]} · cód. ${p[0]}</span><h3 class="prod__nom">${p[1]}</h3>
-        <div class="prod__pie"><span class="prod__pr">Precio a confirmar</span>
-        <button class="${tpl === 'b' ? 'boton boton--chico' : 'mas'}" type="button" data-agregar="${p[0]}" aria-label="Agregar ${p[1]} a la solicitud">${tpl === 'b' ? 'Agregar' : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>'}</button></div></div>
+      <article class="oferta oferta--prod" data-txt="${norm(p[0] + ' ' + p[1] + ' ' + p[2])}" data-e>
+        <div class="oferta__ft"><img src="assets/logo-nobel.webp" alt="" width="733" height="493" loading="lazy">${i < 3 ? '<span class="oferta__pct oferta__pct--nuevo">Nuevo</span>' : ''}<span class="oferta__rubro">${p[2]}</span></div>
+        <div class="oferta__cu">
+          <span class="oferta__cod">cód. ${p[0]}</span>
+          <h3 class="oferta__nom">${p[1]}</h3>
+          <p class="oferta__lista">${candado}<span><b>Tu precio al ingresar</b><small>según tu zona</small></span></p>
+          <button class="brillo" type="button" data-agregar="${p[0]}" aria-label="Agregar ${p[1]} a la solicitud">Agregar ${fl}</button>
+        </div>
       </article>`).join('');
   });
 
@@ -78,12 +84,15 @@
   };
 
   /* Cambio de colores: Nobel (aprobada) o la paleta propia de la prueba; se recuerda entre páginas */
+  /* Botón flotante: acompaña todo el recorrido para comparar los colores en cada sección */
+  document.body.insertAdjacentHTML('beforeend', `<button type="button" class="paleta-flota" data-paleta-btn aria-label="Cambiar los colores de la página"><span class="muestras" aria-hidden="true"><i style="background:var(--c-marca)"></i><i style="background:var(--c-fondo)"></i><i style="background:var(--c-sup)"></i></span><span class="paleta-flota__tx"><small>Colores</small><b data-paleta-corto>${nombrePaleta()}</b></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h13l-3-3M20 15H7l3 3"/></svg></button>`);
   document.querySelector('.nota')?.insertAdjacentHTML('beforeend', btnPaleta() + (cfg.otra ? `<a class="nota__ir" href="index.html">Portada</a><a class="nota__ir nota__ir--fuerte" href="${cfg.otra}">${cfg.otraNombre} ${flecha}</a>` : ''));
   document.addEventListener('click', (e) => {
     if (!e.target.closest('[data-paleta-btn]')) return;
     html.dataset.paleta = html.dataset.paleta === 'prueba' ? 'nobel' : 'prueba';
     try { localStorage.setItem('nobel-paleta', html.dataset.paleta); } catch {}
     document.querySelectorAll('[data-paleta-txt]').forEach((t) => { t.textContent = 'Colores: ' + nombrePaleta(); });
+    document.querySelectorAll('[data-paleta-corto]').forEach((t) => { t.textContent = nombrePaleta(); });
   });
 
   /* Cabecera del celular: se esconde al bajar, vuelve al subir */

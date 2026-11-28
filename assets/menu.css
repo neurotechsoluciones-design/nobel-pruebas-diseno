@@ -55,3 +55,17 @@ dialog.menu::backdrop { background: rgb(10 14 30 / .55); animation: velo .3s eas
   .barra b[hidden] { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { dialog.menu[open], dialog.menu::backdrop { animation: none; } header.cabecera { transition: none; } }
+
+/* Botón flotante de colores: siempre a mano, arriba de la barra en el celular */
+.paleta-flota { position: fixed; left: 16px; bottom: 20px; z-index: 35; display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 6px 14px 6px 10px; border: 2px solid var(--c-fondo); border-radius: 999px; background: var(--c-tinta); color: var(--c-fondo); font: 700 .9375rem/1.1 Lato, sans-serif; cursor: pointer; box-shadow: 0 12px 28px -10px rgb(0 0 0 / .45); transition: transform .18s, background-color .5s, color .5s; }
+.paleta-flota:active { transform: scale(.95); }
+.paleta-flota:focus-visible { outline: 3px solid var(--c-marca); outline-offset: 3px; }
+.paleta-flota .muestras { display: inline-flex; }
+.paleta-flota .muestras i { width: 20px; height: 20px; border-radius: 50%; margin-left: -6px; box-shadow: 0 0 0 2px rgb(255 255 255 / .9); }
+.paleta-flota__tx b::first-letter { text-transform: uppercase; }
+.paleta-flota .muestras i:first-child { margin-left: 0; }
+.paleta-flota__tx { display: grid; min-width: 4.5em; text-align: left; }
+.paleta-flota__tx small { font-size: .75rem; font-weight: 400; opacity: .85; }
+.paleta-flota svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.2; }
+@media (max-width: 767px) { .paleta-flota { bottom: calc(84px + env(safe-area-inset-bottom)); left: 12px; min-height: 48px; } }
+@media (prefers-reduced-motion: reduce) { .paleta-flota { transition: none; } }
