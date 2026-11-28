@@ -135,3 +135,33 @@ dialog.carrito::backdrop { background: rgb(10 14 30 / .55); }
 .oferta__pr--lista b { color: var(--c-tinta); font-size: 1.375rem; }
 .oferta__pr--lista small { display: inline-flex; align-items: center; gap: 4px; font-size: .8125rem; color: #555963; }
 .oferta__pr--lista small svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2.2; }
+
+/* ---------- Ilustraciones de producto: mismo fondo de estudio para todas ---------- */
+.oferta__ft { background: radial-gradient(120% 90% at 50% 30%, #fff 0%, #eef0f4 100%); }
+.oferta__ft .ilu { position: absolute; inset: 6% 6% 2%; width: 88%; height: 92%; transition: transform .5s cubic-bezier(.2, .7, .2, 1); }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) { .oferta:hover .ilu { transform: scale(1.06) rotate(-2deg); } }
+.ilu .s { fill: rgb(0 0 0 / .09); }
+.ilu .a { fill: var(--c-marca); } .ilu .a2 { fill: color-mix(in srgb, var(--c-marca) 72%, #000); }
+.ilu .b { fill: color-mix(in srgb, var(--c-marca) 38%, #fff); } .ilu .b2 { fill: color-mix(in srgb, var(--c-marca) 55%, #fff); }
+.ilu .m { fill: #c9ced8; } .ilu .m2 { fill: #9aa1ae; } .ilu .k { fill: #2b2f38; } .ilu .k2 { fill: #474c58; }
+.ilu .v { fill: rgb(214 232 242 / .75); stroke: #9fb4c2; stroke-width: 2; } .ilu .o { fill: #d6ad35; }
+.ilu .w { fill: #b9824a; } .ilu .r { fill: #c8372d; } .ilu .r2 { fill: #9e271f; } .ilu .hl { fill: #fff; opacity: .4; }
+.brillo .mas-ico { display: none; }
+
+/* ---------- Tarjeta compacta en el celular (como Pedix: cuerpo justo y botón redondo junto al precio) ---------- */
+@media (max-width: 599px) {
+  .oferta { padding: 5px; border-radius: var(--c-radio); }
+  .oferta__ft { aspect-ratio: 1; }
+  .oferta__pct { top: 6px; left: 6px; font-size: .875rem; padding: 4px 9px; }
+  .oferta__rubro { right: 6px; bottom: 6px; font-size: .75rem; padding: 3px 8px; }
+  .oferta__cu { position: relative; padding: 8px 6px 4px; gap: 2px; }
+  .oferta__cod { font-size: .75rem; }
+  .oferta__nom { font-size: .9375rem; line-height: 1.25; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .oferta__pr { margin: 6px 0 0; padding-right: 52px; min-height: 44px; align-content: center; gap: 0 6px; }
+  .oferta__pr b, .oferta__pr--lista b { font-size: 1.125rem; }
+  .oferta__pr s { font-size: .8125rem; }
+  .oferta__pr--lista small { font-size: .75rem; } .oferta__pr--lista .larga { display: none; }
+  .oferta .brillo { position: absolute; right: 4px; bottom: 4px; width: 44px; min-height: 44px; height: 44px; padding: 0; }
+  .oferta .brillo__tx, .oferta .brillo > svg:not(.mas-ico) { display: none; }
+  .oferta .brillo .mas-ico { display: block; width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.6; }
+}

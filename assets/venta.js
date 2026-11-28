@@ -28,12 +28,12 @@
     const n = +box.dataset.ofertas || 3;
     box.innerHTML = OF.slice(0, n).map((o) => `
       <article class="oferta" data-e>
-        <div class="oferta__ft"><img src="assets/logo-nobel.webp" alt="" width="733" height="493" loading="lazy"><span class="oferta__pct">-${OFERTA_PCT}%</span></div>
+        <div class="oferta__ft">${window.NOBEL_ILU ? NOBEL_ILU(o[0], o[1]) : ''}<span class="oferta__pct">-${OFERTA_PCT}%</span></div>
         <div class="oferta__cu">
           <span class="oferta__cod">${o[2]} · cód. ${o[0]}</span>
           <h3 class="oferta__nom">${o[1]}</h3>
           <p class="oferta__pr"><s aria-label="Antes">${pesos(o[3])}</s> <b>${pesos(conDesc(o[3]))}</b></p>
-          <button class="brillo" type="button" data-agregar="${o[0]}" aria-label="Agregar ${o[1]} a la solicitud">Agregar ${flecha}</button>
+          <button class="brillo" type="button" data-agregar="${o[0]}" aria-label="Agregar ${o[1]} a la solicitud"><span class="brillo__tx">Agregar</span> ${flecha}<svg class="mas-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
         </div>
       </article>`).join('');
   });

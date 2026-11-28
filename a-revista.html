@@ -220,7 +220,8 @@ footer li a:hover { text-decoration: underline; text-underline-offset: 4px; }
 .bf__cod { background: var(--salvia-cl); border-radius: var(--radio); padding: 14px 18px; font-size: 1.0625rem; }
 .bf__cod b { font-size: 1.25rem; letter-spacing: .04em; }
 .ejemplo { display: inline-block; font-size: .875rem; font-weight: 700; padding: 6px 12px; border-radius: 999px; background: var(--sup); }
-.bf__ofertas { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); }
+.bf__ofertas { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 160px), 1fr)); }
+@media (min-width: 600px) { .bf__ofertas { gap: 16px; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); } }
 /* Números */
 .numeros { background: var(--salvia-cl); }
 .numeros h2 { font-size: var(--t-titulo); margin-bottom: clamp(32px, 4vw, 56px); }
@@ -385,6 +386,7 @@ footer li a:hover { text-decoration: underline; text-underline-offset: 4px; }
 <script src="assets/vendor/ScrollTrigger.min.js"></script>
 <script src="assets/vendor/SplitText.min.js"></script>
 <script src="assets/vendor/lenis.min.js"></script>
+<script src="assets/ilustras.js"></script>
 <script src="assets/venta.js"></script>
 <script src="assets/comun.js"></script>
 </body>

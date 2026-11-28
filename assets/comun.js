@@ -21,12 +21,12 @@
     const fl = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
     box.innerHTML = P.slice(0, n).map((p, i) => `
       <article class="oferta oferta--prod" data-txt="${norm(p[0] + ' ' + p[1] + ' ' + p[2])}" data-e>
-        <div class="oferta__ft"><img src="assets/logo-nobel.webp" alt="" width="733" height="493" loading="lazy">${i < 3 ? '<span class="oferta__pct oferta__pct--nuevo">Nuevo</span>' : ''}<span class="oferta__rubro">${p[2]}</span></div>
+        <div class="oferta__ft">${window.NOBEL_ILU ? NOBEL_ILU(p[0], p[1]) : ''}${i < 3 ? '<span class="oferta__pct oferta__pct--nuevo">Nuevo</span>' : ''}<span class="oferta__rubro">${p[2]}</span></div>
         <div class="oferta__cu">
           <span class="oferta__cod">cód. ${p[0]}</span>
           <h3 class="oferta__nom">${p[1]}</h3>
-          <p class="oferta__pr oferta__pr--lista"><b>${pesos(p[3])}</b><small>Lista contado · varía según tu zona</small></p>
-          <button class="brillo" type="button" data-agregar="${p[0]}" aria-label="Agregar ${p[1]} a la solicitud">Agregar ${fl}</button>
+          <p class="oferta__pr oferta__pr--lista"><b>${pesos(p[3])}</b><small>Lista contado<span class="larga"> · varía según tu zona</span></small></p>
+          <button class="brillo" type="button" data-agregar="${p[0]}" aria-label="Agregar ${p[1]} a la solicitud"><span class="brillo__tx">Agregar</span> ${fl}<svg class="mas-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
         </div>
       </article>`).join('');
   });
