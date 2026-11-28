@@ -137,6 +137,17 @@ nav.rub a.dest { background: var(--acento); color: #000; }
 .fav .redondo { width: 48px; height: 48px; flex: none; border-radius: 50%; background: var(--acento); color: #000; display: grid; place-items: center; transition: transform .35s var(--ease); }
 .fav .redondo svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.4; }
 .fav:hover .redondo { transform: rotate(-45deg); }
+/* Celular (pedido de Vanesa, 2026-11-28): la foto manda; el texto queda en una franja corta y la flecha va sobre la foto */
+@media (max-width: 899px) {
+  .fav { position: relative; min-height: 0; grid-template-rows: auto auto; border-radius: 18px; }
+  .fav__ft { aspect-ratio: 4 / 5; }
+  .favs .fav:first-child { grid-column: 1 / -1; } .favs .fav:first-child .fav__ft { aspect-ratio: 16 / 10; }
+  .fav__pie { display: block; padding: 10px 14px 13px; }
+  .fav h3 { font-size: 1.0625rem; line-height: 1.2; }
+  .fav p { font-size: .8125rem; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .fav .redondo { position: absolute; top: 10px; right: 10px; width: 40px; height: 40px; box-shadow: 0 4px 14px rgb(0 0 0 / .25); }
+  .fav .redondo svg { width: 18px; height: 18px; }
+}
 
 /* Ruta del viajante */
 .ruta { background: var(--noche); color: #fff; }
