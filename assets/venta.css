@@ -36,13 +36,13 @@
 @media (hover: hover) and (prefers-reduced-motion: no-preference) { .oferta:hover { transform: translateY(-5px); box-shadow: 0 24px 32px -18px rgb(0 0 0 / .45), 0 10px 16px -10px rgb(0 0 0 / .28); } }
 .oferta__ft { position: relative; aspect-ratio: 4 / 3; background: #f6f6f4; border-radius: var(--c-radio); overflow: hidden; }
 .oferta__ft img { position: absolute; inset: 0; margin: auto; width: 46%; height: auto; opacity: .14; filter: grayscale(1); }
-.oferta__pct { position: absolute; top: 10px; left: 10px; background: #b3261e; color: #fff; font-weight: 900; font-size: 1.125rem; padding: 6px 12px; border-radius: 999px; }
+.oferta__pct { position: absolute; top: 10px; left: 10px; background: #b5573f; color: #fff; font-weight: 900; font-size: 1.125rem; padding: 6px 12px; border-radius: 999px; }
 .oferta__cu { padding: 14px 10px 10px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
 .oferta__cod { font-size: .875rem; color: #555963; }
 .oferta__nom { font-size: 1.0625rem; line-height: 1.3; letter-spacing: 0; font-weight: 700; color: var(--c-tinta); }
 .oferta__pr { margin: auto 0 4px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
 .oferta__pr s { color: #555963; font-size: .9375rem; }
-.oferta__pr b { font-size: 1.5rem; font-weight: 900; color: #b3261e; letter-spacing: -.01em; }
+.oferta__pr b { font-size: 1.5rem; font-weight: 900; color: #b5573f; letter-spacing: -.01em; }
 .oferta .brillo { width: 100%; }
 
 /* ---------- Temporizador: cada número gira al cambiar ---------- */
@@ -123,7 +123,7 @@ dialog.carrito::backdrop { background: rgb(10 14 30 / .55); }
 
 /* ---------- Productos con la misma tarjeta que las ofertas ---------- */
 .oferta[hidden] { display: none; }
-.oferta__pct--nuevo { background: var(--c-marca); color: var(--c-marca-txt); font-size: .9375rem; }
+.oferta__pct--nuevo { background: #4f7a5c; color: #fff; font-size: .9375rem; }
 .oferta__rubro { position: absolute; right: 10px; bottom: 10px; background: #fff; color: var(--c-tinta); font-size: .8125rem; font-weight: 700; padding: 4px 10px; border-radius: 999px; box-shadow: 0 2px 6px rgb(0 0 0 / .12); }
 .oferta__lista { margin: auto 0 4px; display: flex; align-items: center; gap: 8px; }
 .oferta__lista svg { flex: none; width: 22px; height: 22px; fill: none; stroke: var(--c-marca); stroke-width: 2; }
@@ -188,3 +188,7 @@ dialog.carrito::backdrop { background: rgb(10 14 30 / .55); }
 /* Franja de la prueba: los colores van en el botón flotante; en el celular, una sola línea */
 .nota .paleta-btn { display: none; }
 @media (max-width: 767px) { .nota { flex-wrap: nowrap; justify-content: space-between; padding-block: 4px; gap: 8px; } .nota__largo { display: none; } .nota__ir { min-height: 44px; padding: 0 10px; font-size: .875rem; white-space: nowrap; } }
+
+/* Fondo cálido de estudio para todos los productos (estilo de fotografía de «Nobel Descubre») */
+.oferta__ft { background: radial-gradient(120% 100% at 50% 25%, #fbf7f1 0%, #efe4d4 100%); }
+.oferta__ft img.foto--blanca { mix-blend-mode: multiply; }

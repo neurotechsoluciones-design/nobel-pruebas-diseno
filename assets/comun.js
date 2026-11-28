@@ -57,7 +57,6 @@
         <li><a href="${cfg.zonas || '#maneras'}" data-cierra>Zonas</a></li><li><a href="#" data-cierra>WhatsApp</a></li>
         <li><a class="fuerte" href="#comercio" data-cierra>Soy comercio: ingresar</a></li>
       </ul></nav>
-      ${btnPaleta()}
       ${cfg.otra ? `<a class="menu__otra" href="${cfg.otra}">${cfg.otraNombre} ${flecha}</a><a class="menu__otra menu__otra--suave" href="index.html">Volver a la portada</a>` : ''}
     </div>`;
   document.body.append(dlg);
@@ -84,10 +83,8 @@
     barra.querySelectorAll('a,button').forEach((el, i) => el.classList.toggle('actual', i === sec));
   };
 
-  /* Cambio de colores: Nobel (aprobada) o la paleta propia de la prueba; se recuerda entre páginas */
-  /* Botón flotante: acompaña todo el recorrido para comparar los colores en cada sección */
-  document.body.insertAdjacentHTML('beforeend', `<button type="button" class="paleta-flota" data-paleta-btn aria-label="Cambiar los colores de la página"><span class="muestras" aria-hidden="true"><i style="background:var(--c-marca)"></i><i style="background:var(--c-fondo)"></i><i style="background:var(--c-sup)"></i></span><span class="paleta-flota__tx"><small>Colores</small><b data-paleta-corto>${nombrePaleta()}</b></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h13l-3-3M20 15H7l3 3"/></svg></button>`);
-  document.querySelector('.nota')?.insertAdjacentHTML('beforeend', btnPaleta() + (cfg.otra ? `<a class="nota__ir" href="index.html">Portada</a><a class="nota__ir nota__ir--fuerte" href="${cfg.otra}">${cfg.otraNombre} ${flecha}</a>` : ''));
+  /* Las dos pruebas usan solo la paleta aprobada por Nobel (Ruta B «Nobel Descubre»); el cambio de colores quedó fuera */
+    document.querySelector('.nota')?.insertAdjacentHTML('beforeend', (cfg.otra ? `<a class="nota__ir" href="index.html">Portada</a><a class="nota__ir nota__ir--fuerte" href="${cfg.otra}">${cfg.otraNombre} ${flecha}</a>` : ''));
   document.addEventListener('click', (e) => {
     if (!e.target.closest('[data-paleta-btn]')) return;
     html.dataset.paleta = html.dataset.paleta === 'prueba' ? 'nobel' : 'prueba';
