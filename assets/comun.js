@@ -36,9 +36,9 @@
   const flecha = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
   const lupa = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>';
   const RUB = [
-    ['Ollas y sartenes', 'free-empty-pan-photo.webp'], ['Vajilla', 'dinnerware-setup-unsplash.jpg'], ['Mate', 'mate-tea-gourd.jpg'],
-    ['Café y té', 'free-milk-pouring-coffee-mug.webp'], ['Termos y jarras', 'thermoskan-van-het-merk-thermos.jpg'], ['Organización', 'ingredients-in-a-vintage-kitchen.webp'],
-    ['Utensilios', 'kitchen-utensils-wooden-handled-forks-and-spatulas.jpg'], ['Cerámica', 'elegant-handcrafted-ceramic-bowl-design.webp'],
+    ['Ollas y sartenes', 'rubro-ollas.webp'], ['Vajilla', 'rubro-vajilla.webp'], ['Mate', 'rubro-mate.webp'],
+    ['Café y té', 'free-milk-pouring-coffee-mug.webp'], ['Termos y jarras', 'rubro-termos.webp'], ['Organización', 'ingredients-in-a-vintage-kitchen.webp'],
+    ['Utensilios', 'rubro-utensilios.webp'], ['Cerámica', 'rubro-ceramica.webp'],
   ];
   const nombrePaleta = () => html.dataset.paleta === 'prueba' ? (cfg.paletaNombre || 'de la prueba') : 'Nobel';
   const btnPaleta = () => `<button type="button" class="paleta-btn" data-paleta-btn aria-live="polite"><span class="muestras" aria-hidden="true"><i style="background:var(--c-marca)"></i><i style="background:var(--c-fondo)"></i><i style="background:var(--c-sup)"></i></span><span data-paleta-txt>Colores: ${nombrePaleta()}</span> · cambiar</button>`;
