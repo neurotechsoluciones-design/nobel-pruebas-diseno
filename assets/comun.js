@@ -8,8 +8,8 @@
   const P = [
     ['22493', 'Enrulador de manteca 396D', 'Cocina', 1652.29], ['22494', 'Mandolina 870E', 'Cocina', 18036.29],
     ['22490', 'Molde Airfire red 24 cm', 'Repostería', 4746.99], ['22492', 'Termómetro de cocina digital', 'Cocina', 22836.80],
-    ['22462', 'Pinza parrillera de silicona 98091', 'Utensilios', 4380.86], ['22463', 'Sartén de teflón Attrayant 24 cm', 'Ollas y sartenes', 26291.20],
-    ['22465', 'Sartén de acero inoxidable prof. 20 cm', 'Ollas y sartenes', 53384.10], ['206', 'Asiento de bebé para bañera 126 Colom', 'Bebés', 19756.37],
+    ['22463', 'Sartén de teflón Attrayant 24 cm', 'Ollas y sartenes', 26291.20], ['22465', 'Sartén de acero inoxidable prof. 20 cm', 'Ollas y sartenes', 53384.10],
+    ['20650', 'Cacerola de teflón 18 cm 3718 Carol', 'Ollas y sartenes', 38021.75], ['22314', 'Termo de acero inoxidable 507002 D’Saza', 'Termos y jarras', 24618.20],
     ['368', 'Bañera 099 Baby Cool Colom', 'Bebés', 24527.35], ['370', 'Bañera 125 italiana Colom', 'Bebés', 18302.36],
   ];
   window.NOBEL_P = P;

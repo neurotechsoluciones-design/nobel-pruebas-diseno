@@ -1,4 +1,4 @@
-/* Ilustraciones provisorias de los productos, todas en el mismo estilo (hasta tener las fotos reales de Nobel).
+/* Fotos ilustrativas libres (créditos en creditos.html) y, si falta, ilustración provisoria de los productos, todas en el mismo estilo (hasta tener las fotos reales de Nobel).
    Toman los colores de la paleta activa (--c-marca), así cambian con el botón de colores. */
 (() => {
   const S = '<ellipse class="s" cx="80" cy="104" rx="54" ry="6"/>';
@@ -85,7 +85,9 @@
     '20869': 'abrelatas', '2': 'abrelatas2', '1': 'abrelatas3', '19749': 'aceitera', '21811': 'spray', '17781': 'clip',
     '22493': 'enrulador', '22494': 'mandolina', '22490': 'molde', '22492': 'termometro', '22462': 'pinza',
   };
+  const FOTOS = ['1', '2', '20869', '19749', '20474', '22413', '22493', '22494', '22490', '22492', '22463', '22465', '368', '370', '22314', '20650'];
   window.NOBEL_ILU = (cod, nombre) => {
+    if (FOTOS.includes(cod)) return `<img class="foto" src="assets/fotos/prod-${cod}.sq.webp" alt="${nombre} (foto ilustrativa)" width="800" height="800" loading="lazy">`;
     const d = I[COD[cod]];
     return d ? `<svg class="ilu" viewBox="0 0 160 112" role="img" aria-label="Ilustración: ${nombre}">${d}</svg>` : '<img src="assets/logo-nobel.webp" alt="" width="733" height="493" loading="lazy">';
   };

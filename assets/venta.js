@@ -13,10 +13,10 @@
   const OF = [
     ['20869', 'Abrelata con perilla 91027 Carol', 'Cocina', 12546.99],
     ['2', 'Abrelata con manija Loek 501D', 'Cocina', 8694.16],
-    ['21811', 'Aceitera de vidrio spray 601003 D’Saza', 'Mesa', 5553.90],
     ['19749', 'Aceitera de vidrio 250 cc 105063 D’Saza', 'Mesa', 2548.86],
     ['1', 'Abrelata 3 en 1 Loek 511D', 'Cocina', 2321.16],
-    ['17781', 'Cierra bolsas 4135 D’Saza', 'Organización', 936.34],
+    ['20474', 'Taza y plato café americano 1011', 'Vajilla', 6011.28],
+    ['22413', 'Jarro mug 430 ml 439-15', 'Vajilla', 7497.80],
   ];
   const conDesc = (p) => Math.round(p * (100 - OFERTA_PCT)) / 100;
   const buscar = (id) => {
