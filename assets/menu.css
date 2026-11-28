@@ -69,3 +69,6 @@ dialog.menu::backdrop { background: rgb(10 14 30 / .55); animation: velo .3s eas
 .paleta-flota svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.2; }
 @media (max-width: 767px) { .paleta-flota { bottom: calc(84px + env(safe-area-inset-bottom)); left: 12px; min-height: 48px; } }
 @media (prefers-reduced-motion: reduce) { .paleta-flota { transition: none; } }
+
+/* En el celular el botón de colores es un círculo chico a la derecha, para no tapar los botones de la página */
+@media (max-width: 767px) { .paleta-flota { left: auto; right: 12px; width: 52px; height: 52px; min-height: 52px; padding: 0; justify-content: center; } .paleta-flota__tx, .paleta-flota > svg { display: none; } .paleta-flota .muestras i { width: 16px; height: 16px; margin-left: -5px; } }

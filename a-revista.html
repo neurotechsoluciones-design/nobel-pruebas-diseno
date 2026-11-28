@@ -4,6 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
+<meta name="description" content="Prueba A de Nobel Bazar: catálogo mayorista de bazar y cocina en San Rafael, con ofertas, solicitud por WhatsApp y viajantes en 4 zonas.">
+<meta name="theme-color" content="#273d79">
+<meta property="og:title" content="Nobel Bazar · prueba de diseño">
+<meta property="og:description" content="Prueba A de Nobel Bazar: catálogo mayorista de bazar y cocina en San Rafael, con ofertas, solicitud por WhatsApp y viajantes en 4 zonas.">
+<meta property="og:image" content="assets/fotos/pan-pot-kitchen-w1280.webp">
+<link rel="icon" href="assets/logo-nobel.webp" type="image/webp">
+<link rel="preload" href="assets/fuentes/Lato-900.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fuentes/Lato-400.woff2" as="font" type="font/woff2" crossorigin>
 <title>Prueba A · Nobel, estilo revista</title>
 <script>try{document.documentElement.dataset.paleta=localStorage.getItem("nobel-paleta")||"nobel"}catch(e){document.documentElement.dataset.paleta="nobel"}</script>
 <link rel="stylesheet" href="assets/menu.css">
@@ -76,6 +84,13 @@ nav.rub .todos svg { width: 18px; height: 18px; fill: none; stroke: currentColor
 .busca { display: none; }
 @media (min-width: 1000px) { .busca { display: flex; } .solo-cel { display: none !important; } }
 .busca { align-items: center; background: var(--sup); border-radius: var(--radio-b); overflow: hidden; height: 48px; width: 300px; padding-left: 14px; }
+@media (max-width: 999px) {
+  .cab { padding-bottom: 10px; row-gap: 6px; }
+  .cab__der { display: contents; }
+  .cab__der .solo-cel { display: none !important; }
+  .cab__der [data-carrito].solo-compu { display: grid !important; grid-column: 3; grid-row: 1; justify-self: end; }
+  .busca { display: flex; grid-column: 1 / -1; width: 100%; height: 48px; }
+}
 .busca input { border: 0; background: none; font: inherit; font-size: .9375rem; color: var(--tinta); flex: 1; min-width: 0; height: 100%; }
 .busca input:focus { outline: none; } .busca:focus-within { outline: 3px solid var(--azul); outline-offset: 2px; }
 .busca button { width: 48px; height: 48px; border: 0; background: none; cursor: pointer; color: var(--tinta); display: grid; place-items: center; }
@@ -234,7 +249,7 @@ footer li a:hover { text-decoration: underline; text-underline-offset: 4px; }
 </head>
 <body data-rubros="#rubros" data-lista="#prods" data-pedir="#maneras" data-zonas="#maneras" data-paleta-nombre="revista" data-otra="b-vidriera.html" data-otra-nombre="Ver la prueba B · Vidriera">
 <a class="saltar" href="#principal">Saltar al contenido</a>
-<div class="nota">Prueba de diseño A · productos reales; fotos y rubros de muestra</div>
+<div class="nota"><span>Prueba A<span class="nota__largo"> · productos reales; fotos y rubros de muestra</span></span></div>
 <div class="aviso"><b>Black Friday mayorista</b> (ejemplo): 15% en artículos seleccionados hasta el lunes 30 · <a href="#ofertas">Ver ofertas</a></div>
 <header class="cabecera">
   <div class="env cab">
@@ -260,7 +275,7 @@ footer li a:hover { text-decoration: underline; text-underline-offset: 4px; }
 
 <main id="principal">
 <section class="heroe">
-  <div class="heroe__ft"><img data-kb src="assets/fotos/pan-pot-kitchen.webp" alt="Ollas y fuentes de hierro esmaltado rojas y negras sobre una mesa blanca" width="1024" height="681"></div>
+  <div class="heroe__ft"><img data-kb src="assets/fotos/pan-pot-kitchen-w1280.webp" srcset="assets/fotos/pan-pot-kitchen-w640.webp 640w, assets/fotos/pan-pot-kitchen-w1280.webp 1280w" sizes="(min-width: 900px) 50vw, 100vw" width="1024" height="681" alt="Ollas y fuentes de hierro esmaltado rojas y negras sobre una mesa blanca" fetchpriority="high" decoding="async"></div>
   <div class="env"><div class="heroe__txt">
     <h1 data-titulo>La cocina entera, en un solo pedido.</h1>
     <p data-sube>Más de 7.400 artículos de bazar para tu comercio o tu casa, con el stock de Nobel.</p>
@@ -296,22 +311,22 @@ footer li a:hover { text-decoration: underline; text-underline-offset: 4px; }
   <div class="env secc" data-entra>
     <div class="cabeza"><h2 data-e>Comprá por rubro</h2><p data-e>Lo que más se mueve en el mostrador. Bajá y la fila avanza.</p></div>
     <div class="carril__marco"><div class="carril__pista">
-      <a class="rubro" href="#" data-e><div class="rubro__ft"><img src="assets/fotos/free-empty-pan-photo.webp" alt="Sartén antiadherente negra"></div><h3>Ollas y sartenes</h3><p>Ver artículos <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></p></a>
-      <a class="rubro" href="#" data-e><div class="rubro__ft"><img src="assets/fotos/dinnerware-setup-unsplash.jpg" alt="Platos grises apilados con tenedor y cuchillo"></div><h3>Vajilla</h3><p>Ver artículos <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></p></a>
-      <a class="rubro" href="#" data-e><div class="rubro__ft"><img src="assets/fotos/mate-tea-gourd.jpg" alt="Mate de calabaza tallado con bombilla de metal" style="object-position:40% 50%"></div><h3>Mate</h3><p>Ver artículos <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></p></a>
-      <a class="rubro" href="#" data-e><div class="rubro__ft"><img src="assets/fotos/free-milk-pouring-coffee-mug.webp" alt="Taza de cerámica con café y leche"></div><h3>Café y té</h3><p>Ver artículos <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></p></a>
-      <a class="rubro" href="#" data-e><div class="rubro__ft"><img src="assets/fotos/ingredients-in-a-vintage-kitchen.webp" alt="Frascos herméticos con harina, arroz y legumbres"></div><h3>Organización</h3><p>Ver artículos <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></p></a>
-      <a class="rubro" href="#" data-e><div class="rubro__ft"><img src="assets/fotos/thermoskan-van-het-merk-thermos.jpg" alt="Jarra térmica bordó con manija"></div><h3>Termos y jarras</h3><p>Ver artículos <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></p></a>
-      <a class="rubro" href="#" data-e><div class="rubro__ft"><img src="assets/fotos/kitchen-utensils-wooden-handled-forks-and-spatulas.jpg" alt="Escurridor con espátulas, cucharones y ollas"></div><h3>Utensilios</h3><p>Ver artículos <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></p></a>
-      <a class="rubro" href="#" data-e><div class="rubro__ft"><img src="assets/fotos/elegant-handcrafted-ceramic-bowl-design.webp" alt="Bowl de cerámica oscura esmaltada"></div><h3>Cerámica</h3><p>Ver artículos <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></p></a>
+      <a class="rubro" href="#" data-e><div class="rubro__ft"><img src="assets/fotos/free-empty-pan-photo-w1280.webp" srcset="assets/fotos/free-empty-pan-photo-w640.webp 640w, assets/fotos/free-empty-pan-photo-w1280.webp 1280w" sizes="(min-width: 900px) 50vw, 100vw" width="1024" height="680" alt="Sartén antiadherente negra" loading="lazy" decoding="async"></div><h3>Ollas y sartenes</h3><p>Ver artículos <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></p></a>
+      <a class="rubro" href="#" data-e><div class="rubro__ft"><img src="assets/fotos/dinnerware-setup-unsplash-w1280.webp" srcset="assets/fotos/dinnerware-setup-unsplash-w640.webp 640w, assets/fotos/dinnerware-setup-unsplash-w1280.webp 1280w" sizes="(min-width: 900px) 50vw, 100vw" width="1280" height="853" alt="Platos grises apilados con tenedor y cuchillo" loading="lazy" decoding="async"></div><h3>Vajilla</h3><p>Ver artículos <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></p></a>
+      <a class="rubro" href="#" data-e><div class="rubro__ft"><img src="assets/fotos/mate-tea-gourd-w1280.webp" srcset="assets/fotos/mate-tea-gourd-w640.webp 640w, assets/fotos/mate-tea-gourd-w1280.webp 1280w" sizes="(min-width: 900px) 50vw, 100vw" width="1280" height="885" alt="Mate de calabaza tallado con bombilla de metal" style="object-position:40% 50%" loading="lazy" decoding="async"></div><h3>Mate</h3><p>Ver artículos <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></p></a>
+      <a class="rubro" href="#" data-e><div class="rubro__ft"><img src="assets/fotos/free-milk-pouring-coffee-mug-w1280.webp" srcset="assets/fotos/free-milk-pouring-coffee-mug-w640.webp 640w, assets/fotos/free-milk-pouring-coffee-mug-w1280.webp 1280w" sizes="(min-width: 900px) 50vw, 100vw" width="1024" height="683" alt="Taza de cerámica con café y leche" loading="lazy" decoding="async"></div><h3>Café y té</h3><p>Ver artículos <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></p></a>
+      <a class="rubro" href="#" data-e><div class="rubro__ft"><img src="assets/fotos/ingredients-in-a-vintage-kitchen-w1280.webp" srcset="assets/fotos/ingredients-in-a-vintage-kitchen-w640.webp 640w, assets/fotos/ingredients-in-a-vintage-kitchen-w1280.webp 1280w" sizes="(min-width: 900px) 50vw, 100vw" width="1024" height="508" alt="Frascos herméticos con harina, arroz y legumbres" loading="lazy" decoding="async"></div><h3>Organización</h3><p>Ver artículos <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></p></a>
+      <a class="rubro" href="#" data-e><div class="rubro__ft"><img src="assets/fotos/thermoskan-van-het-merk-thermos-w1280.webp" srcset="assets/fotos/thermoskan-van-het-merk-thermos-w640.webp 640w, assets/fotos/thermoskan-van-het-merk-thermos-w1280.webp 1280w" sizes="(min-width: 900px) 50vw, 100vw" width="1280" height="1707" alt="Jarra térmica bordó con manija" loading="lazy" decoding="async"></div><h3>Termos y jarras</h3><p>Ver artículos <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></p></a>
+      <a class="rubro" href="#" data-e><div class="rubro__ft"><img src="assets/fotos/kitchen-utensils-wooden-handled-forks-and-spatulas-w1280.webp" srcset="assets/fotos/kitchen-utensils-wooden-handled-forks-and-spatulas-w640.webp 640w, assets/fotos/kitchen-utensils-wooden-handled-forks-and-spatulas-w1280.webp 1280w" sizes="(min-width: 900px) 50vw, 100vw" width="1280" height="960" alt="Escurridor con espátulas, cucharones y ollas" loading="lazy" decoding="async"></div><h3>Utensilios</h3><p>Ver artículos <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></p></a>
+      <a class="rubro" href="#" data-e><div class="rubro__ft"><img src="assets/fotos/elegant-handcrafted-ceramic-bowl-design-w1280.webp" srcset="assets/fotos/elegant-handcrafted-ceramic-bowl-design-w640.webp 640w, assets/fotos/elegant-handcrafted-ceramic-bowl-design-w1280.webp 1280w" sizes="(min-width: 900px) 50vw, 100vw" width="1024" height="766" alt="Bowl de cerámica oscura esmaltada" loading="lazy" decoding="async"></div><h3>Cerámica</h3><p>Ver artículos <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></p></a>
     </div></div>
   </div>
 </section>
 
 <section class="trip" aria-label="Ideas por ambiente" data-entra>
-  <a href="#" data-e><div class="trip__ft"><img data-parallax="7" src="assets/fotos/free-kitchen-bread-pots-pan.webp" alt="Estante con panera roja, ollas y termos"></div><div class="trip__pie"><h3>Para equipar la cocina</h3><span class="flecha"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></a>
-  <a href="#" data-e><div class="trip__ft"><img data-parallax="7" src="assets/fotos/modern-pantry-utensil-kitchen.webp" alt="Mesada blanca con utensilios de madera y frascos"></div><div class="trip__pie"><h3>Madera y natural</h3><span class="flecha"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></a>
-  <a href="#" data-e><div class="trip__ft"><img data-parallax="7" src="assets/fotos/white-coffee-mug-begin-written.webp" alt="Taza blanca sobre una mesa de madera"></div><div class="trip__pie"><h3>La mesa del desayuno</h3><span class="flecha"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></a>
+  <a href="#" data-e><div class="trip__ft"><img data-parallax="7" src="assets/fotos/free-kitchen-bread-pots-pan-w1280.webp" srcset="assets/fotos/free-kitchen-bread-pots-pan-w640.webp 640w, assets/fotos/free-kitchen-bread-pots-pan-w1280.webp 1280w" sizes="(min-width: 900px) 50vw, 100vw" width="1024" height="681" alt="Estante con panera roja, ollas y termos" loading="lazy" decoding="async"></div><div class="trip__pie"><h3>Para equipar la cocina</h3><span class="flecha"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></a>
+  <a href="#" data-e><div class="trip__ft"><img data-parallax="7" src="assets/fotos/modern-pantry-utensil-kitchen-w1280.webp" srcset="assets/fotos/modern-pantry-utensil-kitchen-w640.webp 640w, assets/fotos/modern-pantry-utensil-kitchen-w1280.webp 1280w" sizes="(min-width: 900px) 50vw, 100vw" width="1024" height="727" alt="Mesada blanca con utensilios de madera y frascos" loading="lazy" decoding="async"></div><div class="trip__pie"><h3>Madera y natural</h3><span class="flecha"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></a>
+  <a href="#" data-e><div class="trip__ft"><img data-parallax="7" src="assets/fotos/white-coffee-mug-begin-written-w1280.webp" srcset="assets/fotos/white-coffee-mug-begin-written-w640.webp 640w, assets/fotos/white-coffee-mug-begin-written-w1280.webp 1280w" sizes="(min-width: 900px) 50vw, 100vw" width="1024" height="683" alt="Taza blanca sobre una mesa de madera" loading="lazy" decoding="async"></div><div class="trip__pie"><h3>La mesa del desayuno</h3><span class="flecha"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></a>
 </section>
 
 <section class="secc numeros" aria-labelledby="t-numeros"><div class="env" data-entra>
@@ -343,14 +358,14 @@ footer li a:hover { text-decoration: underline; text-underline-offset: 4px; }
     <p data-e>Ingresá con tu usuario y mirá los precios de tu lista, artículo por artículo.</p>
     <a class="boton boton--claro" href="#" data-e>Ingresar <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
   </div>
-  <div class="banda__ft"><img data-parallax="10" src="assets/fotos/mate-tea-gourd.jpg" alt="Mate tallado con bombilla"></div>
+  <div class="banda__ft"><img data-parallax="10" src="assets/fotos/mate-tea-gourd-w1280.webp" srcset="assets/fotos/mate-tea-gourd-w640.webp 640w, assets/fotos/mate-tea-gourd-w1280.webp 1280w" sizes="(min-width: 900px) 50vw, 100vw" width="1280" height="885" alt="Mate tallado con bombilla" loading="lazy" decoding="async"></div>
 </section>
 
 <section class="secc env" id="maneras" data-entra>
   <div class="cabeza"><h2 data-e>Dos maneras de pedir</h2><p data-e>Elegí la que te quede más cómoda; en las dos, Nobel confirma antes de preparar.</p></div>
   <div class="maneras">
-    <article class="manera" data-e><div class="manera__ft"><img data-parallax="6" src="assets/fotos/free-milk-pouring-coffee-mug.webp" alt="Taza de café con leche sobre madera"></div><h3>Desde la página, por WhatsApp</h3><p>Armá tu solicitud con los artículos que quieras y mandala con un toque. Nobel la revisa y te avisa.</p><a class="enlace" href="#">Cómo funciona <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></article>
-    <article class="manera" data-e><div class="manera__ft"><img data-parallax="6" src="assets/fotos/free-white-kitchen-interior-design.webp" alt="Cocina blanca con alacenas y vajilla"></div><h3>Con tu viajante, en tu comercio</h3><p>San Rafael, Neuquén, San Luis y Zapala. Tu viajante toma el pedido en el mostrador, aunque no tenga señal.</p><a class="enlace" href="#">Ver zonas <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></article>
+    <article class="manera" data-e><div class="manera__ft"><img data-parallax="6" src="assets/fotos/free-milk-pouring-coffee-mug-w1280.webp" srcset="assets/fotos/free-milk-pouring-coffee-mug-w640.webp 640w, assets/fotos/free-milk-pouring-coffee-mug-w1280.webp 1280w" sizes="(min-width: 900px) 50vw, 100vw" width="1024" height="683" alt="Taza de café con leche sobre madera" loading="lazy" decoding="async"></div><h3>Desde la página, por WhatsApp</h3><p>Armá tu solicitud con los artículos que quieras y mandala con un toque. Nobel la revisa y te avisa.</p><a class="enlace" href="#">Cómo funciona <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></article>
+    <article class="manera" data-e><div class="manera__ft"><img data-parallax="6" src="assets/fotos/free-white-kitchen-interior-design-w1280.webp" srcset="assets/fotos/free-white-kitchen-interior-design-w640.webp 640w, assets/fotos/free-white-kitchen-interior-design-w1280.webp 1280w" sizes="(min-width: 900px) 50vw, 100vw" width="1024" height="683" alt="Cocina blanca con alacenas y vajilla" loading="lazy" decoding="async"></div><h3>Con tu viajante, en tu comercio</h3><p>San Rafael, Neuquén, San Luis y Zapala. Tu viajante toma el pedido en el mostrador, aunque no tenga señal.</p><a class="enlace" href="#">Ver zonas <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></article>
   </div>
 </section>
 
@@ -367,7 +382,7 @@ footer li a:hover { text-decoration: underline; text-underline-offset: 4px; }
   <div class="acc" data-e><a class="boton" href="b-vidriera.html">Ver la prueba B <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="enlace" href="index.html">Volver a la portada <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
 
   </div>
-  <a class="otra-prueba__ft" href="b-vidriera.html" aria-label="Abrir la otra prueba" data-e><img src="assets/fotos/dinnerware-setup-unsplash.jpg" alt="" loading="lazy"></a>
+  <a class="otra-prueba__ft" href="b-vidriera.html" aria-label="Abrir la otra prueba" data-e><img src="assets/fotos/dinnerware-setup-unsplash-w1280.webp" srcset="assets/fotos/dinnerware-setup-unsplash-w640.webp 640w, assets/fotos/dinnerware-setup-unsplash-w1280.webp 1280w" sizes="(min-width: 900px) 50vw, 100vw" width="1280" height="853" alt="" loading="lazy" decoding="async"></a>
 </div></section>
 </main>
 

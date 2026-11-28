@@ -51,7 +51,7 @@
       <form class="menu__busca" role="search" data-busca="${cfg.lista || '#prods'}" data-salida="#resultado" data-ir="#llegados" data-cierra>
         <input type="search" placeholder="Buscar por nombre o código" aria-label="Buscar por nombre o código"><button type="submit" aria-label="Buscar">${lupa}</button>
       </form>
-      <nav aria-label="Rubros"><h2>Rubros</h2><ul class="menu__rubros">${RUB.map((r) => `<li><a href="${ancla}" data-cierra><img src="assets/fotos/${r[1]}" alt="" width="48" height="48" loading="lazy">${r[0]}${flecha}</a></li>`).join('')}</ul></nav>
+      <nav aria-label="Rubros"><h2>Rubros</h2><ul class="menu__rubros">${RUB.map((r) => `<li><a href="${ancla}" data-cierra><img src="assets/fotos/${r[1].replace(/\.\w+$/, '-w640.webp')}" decoding="async" alt="" width="48" height="48" loading="lazy">${r[0]}${flecha}</a></li>`).join('')}</ul></nav>
       <nav aria-label="Accesos"><ul class="menu__accesos">
         <li><a href="#llegados" data-cierra>Novedades</a></li><li><a href="${cfg.pedir || '#maneras'}" data-cierra>Cómo pedir</a></li>
         <li><a href="${cfg.zonas || '#maneras'}" data-cierra>Zonas</a></li><li><a href="#" data-cierra>WhatsApp</a></li>

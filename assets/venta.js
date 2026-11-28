@@ -45,11 +45,16 @@
   document.body.append(dlg);
   const toast = document.createElement('div'); toast.className = 'toast'; toast.setAttribute('role', 'status'); toast.setAttribute('aria-live', 'polite');
   document.body.append(toast);
+  const mini = document.createElement('button'); mini.type = 'button'; mini.className = 'mini'; mini.hidden = true; mini.setAttribute('data-carrito', '');
+  document.body.append(mini);
 
   const pinta = () => {
     const lista = [...items.values()], cant = lista.reduce((a, i) => a + i.cant, 0);
     const conPrecio = lista.filter((i) => i.precio != null), sinPrecio = lista.filter((i) => i.precio == null);
     const sub = conPrecio.reduce((a, i) => a + i.precio * i.cant, 0), desc = cupon ? Math.round(sub * CUPON_PCT) / 100 : 0, total = sub - desc;
+    mini.hidden = !cant; document.body.classList.toggle('con-items', !!cant);
+    mini.innerHTML = `<span><b>${pesos(total)}</b><small>${cant} artículo${cant === 1 ? '' : 's'}${cupon ? ' · con NOBEL10' : ''}</small></span><i>Ver solicitud ${flecha}</i>`;
+    mini.setAttribute('aria-label', `Ver tu solicitud: ${cant} artículo${cant === 1 ? '' : 's'}, ${pesos(total)}`);
     const falta = Math.max(0, MINIMO - total), pct = Math.min(100, Math.round((total / MINIMO) * 100));
     const sugerido = OF.find((o) => !items.has(o[0]));
     $$('[data-cuenta]').forEach((c) => { c.textContent = cant; c.hidden = !cant; });

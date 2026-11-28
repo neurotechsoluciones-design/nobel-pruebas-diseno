@@ -87,7 +87,7 @@
   };
   const FOTOS = ['1', '2', '20869', '19749', '20474', '22413', '22493', '22494', '22490', '22492', '22463', '22465', '368', '370', '22314', '20650'];
   window.NOBEL_ILU = (cod, nombre) => {
-    if (FOTOS.includes(cod)) return `<img class="foto" src="assets/fotos/prod-${cod}.sq.webp" alt="${nombre} (foto ilustrativa)" width="800" height="800" loading="lazy">`;
+    if (FOTOS.includes(cod)) return `<img class="foto" src="assets/fotos/prod-${cod}.s400.webp" srcset="assets/fotos/prod-${cod}.s400.webp 400w, assets/fotos/prod-${cod}.sq.webp 800w" sizes="(min-width: 1100px) 260px, 50vw" alt="${nombre} (foto ilustrativa)" width="800" height="800" loading="lazy" decoding="async">`;
     const d = I[COD[cod]];
     return d ? `<svg class="ilu" viewBox="0 0 160 112" role="img" aria-label="Ilustración: ${nombre}">${d}</svg>` : '<img src="assets/logo-nobel.webp" alt="" width="733" height="493" loading="lazy">';
   };
