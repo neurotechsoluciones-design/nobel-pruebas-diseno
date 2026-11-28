@@ -138,10 +138,33 @@
   document.querySelectorAll('[data-kb]').forEach((i) => gsap.fromTo(i, { scale: 1.14 }, { scale: 1, duration: 2.6, ease: 'power2.out' }));
 
   /* Parallax suave: la foto se mueve más lento que su marco (solo fotos, nunca texto) */
+  /* En celular, las fotos de rubros e ideas usan el alejamiento de abajo, no el parallax */
+  const ALEJA = '.rubro__ft img, .fav__ft img, .mos img, .trip__ft img';
+  const ALEJA_GRANDE = '.mos a:first-child img, .trip__ft img';
+  const mmP = gsap.matchMedia();
   document.querySelectorAll('[data-parallax]').forEach((img) => {
     const d = +img.dataset.parallax || 8;
-    gsap.set(img, { scale: 1 + d / 40 });
-    gsap.fromTo(img, { yPercent: -d }, { yPercent: d, ease: 'none', scrollTrigger: { trigger: img.parentElement, start: 'top bottom', end: 'bottom top', scrub: true } });
+    mmP.add(img.matches(ALEJA) ? '(min-width: 900px)' : 'all', () => {
+      gsap.set(img, { scale: 1 + d / 40 });
+      gsap.fromTo(img, { yPercent: -d }, { yPercent: d, ease: 'none', scrollTrigger: { trigger: img.parentElement, start: 'top bottom', end: 'bottom top', scrub: true } });
+    });
+  });
+
+  /* Celular (pedido de Vanesa, 2026-11-28): cada foto entra con zoom y se aleja a medida que se baja.
+     Las grandes («Equipá la cocina», las ideas por ambiente) además se abren desde un marco más chico. */
+  mmP.add('(max-width: 899px)', () => {
+    document.querySelectorAll(ALEJA).forEach((img) => {
+      const grande = img.matches(ALEJA_GRANDE);
+      const tarjeta = img.closest('a') || img.parentElement;
+      // el recorte va sobre el marco de la foto (no sobre la tarjeta) para no tapar el texto
+      const enTrip = img.parentElement.matches('.trip__ft');
+      const marco = enTrip ? img.parentElement : tarjeta;
+      const r = getComputedStyle(tarjeta).borderTopLeftRadius || '0px';
+      const desde = enTrip ? `inset(8% 7% 8% 7% round ${r})` : `inset(10% 5% 0% 5% round ${r})`; // abajo va el título: no se recorta
+      const tl = gsap.timeline({ scrollTrigger: { trigger: tarjeta, start: 'top bottom', end: grande ? 'center 45%' : 'center 55%', scrub: 0.5 } });
+      tl.fromTo(img, { scale: grande ? 1.45 : 1.35 }, { scale: 1, ease: 'none' }, 0);
+      if (grande) tl.fromTo(marco, { clipPath: desde }, { clipPath: `inset(0% 0% 0% 0% round ${r})`, ease: 'none' }, 0);
+    });
   });
 
   /* Entradas: título, texto y fotos de cada sección, escalonados */
