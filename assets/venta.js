@@ -7,7 +7,20 @@
   const pesos = (n) => '$ ' + n.toLocaleString('es-AR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   const flecha = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
   const MINIMO = 60000, CUPON = 'NOBEL10', CUPON_PCT = 10, OFERTA_PCT = 15;
-  const FIN = new Date('2026-11-30T23:59:59-03:00');   // fin del ejemplo de Black Friday + Cyber Monday
+  /* Fin del ejemplo de Black Friday: siempre 3 días después de hoy (hora de Argentina) a las 23:59, para que la
+     muestra se vea con el reloj en marcha el día que se abra (pedido de Vanesa, 2026-11-30). */
+  const DIAS_OFERTA = 3;
+  const FIN = (() => {
+    const hoy = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Argentina/Buenos_Aires' }).format(new Date());
+    const f = new Date(`${hoy}T23:59:59-03:00`);
+    f.setTime(f.getTime() + DIAS_OFERTA * 864e5);
+    return f;
+  })();
+  const textoFin = (corto) => {
+    const t = new Intl.DateTimeFormat('es-AR', { timeZone: 'America/Argentina/Buenos_Aires', weekday: 'long', day: 'numeric' }).format(FIN).replace(',', '');
+    return corto ? `el ${t}` : `el ${t} a las 23:59`;
+  };
+  $$('[data-fin]').forEach((el) => { el.textContent = textoFin(el.dataset.fin === 'corto'); });
 
   /* Ofertas: artículos y precios de lista reales; el 15 % es de ejemplo */
   const OF = [
