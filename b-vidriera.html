@@ -241,7 +241,7 @@ footer li a:hover { color: var(--acento); }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } html { scroll-behavior: auto; } }
 
 /* Portada (pedido de Vanesa, 2026-11-28): su collage recortado en piezas que flotan, con el texto animado */
-.portada { background: #b6daea; color: var(--azul); overflow: hidden; }
+.portada { background: var(--sup); color: var(--azul); overflow: hidden; } /* arena de la paleta (antes celeste #b6daea; Vanesa, 2026-11-30) */
 .portada__env { display: grid; gap: clamp(28px, 4vw, 56px); align-items: center; padding-block: clamp(32px, 5vw, 72px); }
 @media (min-width: 900px) { .portada__env { grid-template-columns: .85fr 1.15fr; min-height: min(78svh, 760px); } }
 .portada__txt { display: grid; gap: 22px; justify-items: start; }
